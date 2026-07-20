@@ -74,8 +74,8 @@ def list_installed_activity_websites() -> list[dict]:
 				"app": pack.get("app"),
 				"base_path": pack.get("base_path"),
 				"legacy_base_path": pack.get("legacy_base_path"),
-				"has_seed": bool(get_seed_demo_callable(activity)),
-			}
+				"has_seed": bool(get_seed_demo_callable(activity))
+	}
 		)
 	return out
 

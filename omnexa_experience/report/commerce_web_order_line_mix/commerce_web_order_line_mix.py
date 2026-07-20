@@ -18,7 +18,8 @@ def execute(filters=None):
 	if not filters.get("from_date") or not filters.get("to_date"):
 		frappe.throw(_("From Date and To Date are required."), title=_("Filters"))
 
-	params = {"company": filters.company, "from_date": filters.from_date, "to_date": filters.to_date}
+	params = {"company": filters.company, "from_date": filters.from_date, "to_date": filters.to_date
+	}
 	conditions = [
 		"wo.company = %(company)s",
 		"wo.docstatus = 1",
@@ -65,11 +66,18 @@ def execute(filters=None):
 
 def _columns():
 	return [
-		{"label": _("Commerce segment"), "fieldname": "commerce_segment", "fieldtype": "Data", "width": 160},
-		{"label": _("Order channel"), "fieldname": "order_channel", "fieldtype": "Data", "width": 120},
-		{"label": _("Catalog item"), "fieldname": "catalog_item", "fieldtype": "Data", "width": 200},
-		{"label": _("Qty sold"), "fieldname": "qty_sold", "fieldtype": "Float", "width": 100},
-		{"label": _("Amount (net)"), "fieldname": "amount_net", "fieldtype": "Currency", "width": 130},
-		{"label": _("Tax"), "fieldname": "tax_amount", "fieldtype": "Currency", "width": 110},
-		{"label": _("Orders"), "fieldname": "order_count", "fieldtype": "Int", "width": 90},
+		{"label": _("Commerce segment"), "fieldname": "commerce_segment", "fieldtype": "Data", "width": 160
+	},
+		{"label": _("Order channel"), "fieldname": "order_channel", "fieldtype": "Data", "width": 120
+	},
+		{"label": _("Catalog item"), "fieldname": "catalog_item", "fieldtype": "Data", "width": 200
+	},
+		{"label": _("Qty sold"), "fieldname": "qty_sold", "fieldtype": "Float", "width": 100
+	},
+		{"label": _("Amount (net)"), "fieldname": "amount_net", "fieldtype": "Currency", "width": 130
+	},
+		{"label": _("Tax"), "fieldname": "tax_amount", "fieldtype": "Currency", "width": 110
+	},
+		{"label": _("Orders"), "fieldname": "order_count", "fieldtype": "Int", "width": 90
+	},
 	]

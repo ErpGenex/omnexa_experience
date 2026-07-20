@@ -38,7 +38,7 @@ def _hub_branding(company: str) -> dict:
 		"hero_image": getattr(hub, "hero_image", None),
 		"contact_phone": hub.contact_phone,
 		"contact_email": hub.contact_email,
-		"site_slug": hub.site_slug,
+		"site_slug": hub.site_slug
 	}
 
 
@@ -93,8 +93,8 @@ def get_activity_site_pack_api(
 		"primary_color": hub.get("primary_color") or profile.get("accent") or "#003366",
 		"contact": {
 			"phone": hub.get("contact_phone"),
-			"email": hub.get("contact_email"),
-		},
+			"email": hub.get("contact_email")
+	},
 		"nav": nav,
 		"features": activity_features(activity),
 		"stats": activity_stats(activity),
@@ -103,5 +103,5 @@ def get_activity_site_pack_api(
 		"products": products,
 		"programs": programs,
 		"loan_products": loan_products,
-		"actions": snapshot.get("actions") or [],
+		"actions": snapshot.get("actions") or []
 	}

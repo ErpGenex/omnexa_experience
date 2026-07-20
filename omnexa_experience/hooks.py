@@ -39,11 +39,12 @@ web_include_js = [
 ]
 
 doctype_js = {
-	"Experience Portal Hub": "omnexa_experience/doctype/experience_portal_hub/experience_portal_hub.js",
-}
+	"Experience Portal Hub": "omnexa_experience/doctype/experience_portal_hub/experience_portal_hub.js"
+	}
 
 website_route_rules = [
-	{"from_route": "/portal/vertical/<vertical>", "to_route": "portal/vertical"},
+	{"from_route": "/portal/vertical/<vertical>", "to_route": "portal/vertical"
+	},
 ]
 
 role_home_page = {
@@ -52,8 +53,8 @@ role_home_page = {
 	"Portal Doctor": "portal/doctor",
 	"Portal Supplier": "portal/supplier",
 	"Portal Loan Client": "portal/loan",
-	"Customer": "portal/customer",
-}
+	"Customer": "portal/customer"
+	}
 
 # Tenant CSS token overrides on public web (see DocType Experience Tenant Theme)
 update_website_context = [
@@ -244,22 +245,22 @@ after_migrate = "omnexa_experience.install.after_migrate"
 
 # user_data_fields = [
 # 	{
-# 		"doctype": "{doctype_1}",
-# 		"filter_by": "{filter_by}",
-# 		"redact_fields": ["{field_1}", "{field_2}"],
+# 		"doctype": "{}",
+# 		"filter_by": "{}",
+# 		"redact_fields": ["{}", "{}"],
 # 		"partial": 1,
 # 	},
 # 	{
-# 		"doctype": "{doctype_2}",
-# 		"filter_by": "{filter_by}",
+# 		"doctype": "{}",
+# 		"filter_by": "{}",
 # 		"partial": 1,
 # 	},
 # 	{
-# 		"doctype": "{doctype_3}",
+# 		"doctype": "{}",
 # 		"strict": False,
 # 	},
 # 	{
-# 		"doctype": "{doctype_4}"
+# 		"doctype": "{}"
 # 	}
 # ]
 

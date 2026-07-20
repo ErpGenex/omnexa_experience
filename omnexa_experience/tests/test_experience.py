@@ -64,7 +64,8 @@ class TestOmnexaExperience(FrappeTestCase):
 
 	def _ensure_branch(self):
 		existing = frappe.db.get_value(
-			"Branch", {"company": self.company, "status": "Active"}, "name", order_by="creation asc"
+			"Branch", {"company": self.company, "status": "Active"
+	}, "name", order_by="creation asc"
 		)
 		if existing:
 			return existing
@@ -89,9 +90,11 @@ class TestOmnexaExperience(FrappeTestCase):
 		return c.name
 
 	def _income_gl(self, number="8800", name="Web Checkout Revenue"):
-		if frappe.db.exists("GL Account", {"company": self.company, "account_number": number}):
+		if frappe.db.exists("GL Account", {"company": self.company, "account_number": number
+	}):
 			return frappe.db.get_value(
-				"GL Account", {"company": self.company, "account_number": number}, "name"
+				"GL Account", {"company": self.company, "account_number": number
+	}, "name"
 			)
 		g = frappe.new_doc("GL Account")
 		g.company = self.company
@@ -107,12 +110,14 @@ class TestOmnexaExperience(FrappeTestCase):
 		wo1 = frappe.new_doc("Web Order")
 		wo1.company = self.company
 		wo1.idempotency_key = "idem-1"
-		wo1.append("lines", {"catalog_item": ci, "qty": 1, "rate": 10})
+		wo1.append("lines", {"catalog_item": ci, "qty": 1, "rate": 10
+	})
 		wo1.insert(ignore_permissions=True)
 		wo2 = frappe.new_doc("Web Order")
 		wo2.company = self.company
 		wo2.idempotency_key = "idem-1"
-		wo2.append("lines", {"catalog_item": ci, "qty": 1, "rate": 5})
+		wo2.append("lines", {"catalog_item": ci, "qty": 1, "rate": 5
+	})
 		with self.assertRaises(frappe.ValidationError):
 			wo2.insert(ignore_permissions=True)
 
@@ -158,8 +163,8 @@ class TestOmnexaExperience(FrappeTestCase):
 		payload = {
 			"payment_intent": intent.name,
 			"status": "succeeded",
-			"provider_reference": "txn-001",
-		}
+			"provider_reference": "txn-001"
+	}
 		raw = json.dumps(payload, sort_keys=True)
 		secret = "test-secret"
 		signature = hmac.new(secret.encode(), raw.encode(), hashlib.sha256).hexdigest()
@@ -179,8 +184,8 @@ class TestOmnexaExperience(FrappeTestCase):
 		payload = {
 			"payment_intent": intent.name,
 			"status": "processing",
-			"provider_reference": "txn-dup-001",
-		}
+			"provider_reference": "txn-dup-001"
+	}
 		process_payment_intent_webhook(event_id="evt-pay-dup", payload=payload)
 		result = process_payment_intent_webhook(event_id="evt-pay-dup", payload=payload)
 		self.assertEqual(result["status"], "duplicate")
@@ -216,7 +221,8 @@ class TestOmnexaExperience(FrappeTestCase):
 	def test_guest_cart_creates_draft_web_order(self):
 		ci = self._catalog("cart-line-a")
 		frappe.db.set_value("Catalog Item", ci, "published", 1, update_modified=False)
-		lines = [{"catalog_item": ci, "qty": 2, "rate": 15.5}]
+		lines = [{"catalog_item": ci, "qty": 2, "rate": 15.5
+	}]
 		frappe.set_user("Guest")
 		try:
 			out1 = create_guest_cart_web_order(
@@ -240,7 +246,8 @@ class TestOmnexaExperience(FrappeTestCase):
 	def test_guest_cart_stores_customer_email(self):
 		ci = self._catalog("cart-email-1")
 		frappe.db.set_value("Catalog Item", ci, "published", 1, update_modified=False)
-		lines = [{"catalog_item": ci, "qty": 1, "rate": 10}]
+		lines = [{"catalog_item": ci, "qty": 1, "rate": 10
+	}]
 		frappe.set_user("Guest")
 		try:
 			out = create_guest_cart_web_order(
@@ -258,7 +265,8 @@ class TestOmnexaExperience(FrappeTestCase):
 	def test_guest_cart_idempotent_binds_email_once(self):
 		ci = self._catalog("cart-email-2")
 		frappe.db.set_value("Catalog Item", ci, "published", 1, update_modified=False)
-		lines = [{"catalog_item": ci, "qty": 1, "rate": 5}]
+		lines = [{"catalog_item": ci, "qty": 1, "rate": 5
+	}]
 		frappe.set_user("Guest")
 		try:
 			out1 = create_guest_cart_web_order(
@@ -280,7 +288,8 @@ class TestOmnexaExperience(FrappeTestCase):
 	def test_guest_cart_rejects_conflicting_email_on_retry(self):
 		ci = self._catalog("cart-email-3")
 		frappe.db.set_value("Catalog Item", ci, "published", 1, update_modified=False)
-		lines = [{"catalog_item": ci, "qty": 1, "rate": 5}]
+		lines = [{"catalog_item": ci, "qty": 1, "rate": 5
+	}]
 		frappe.set_user("Guest")
 		try:
 			create_guest_cart_web_order(
@@ -302,7 +311,8 @@ class TestOmnexaExperience(FrappeTestCase):
 	def test_guest_cart_rejects_unpublished_item(self):
 		ci = self._catalog("cart-unpub")
 		frappe.db.set_value("Catalog Item", ci, "published", 0, update_modified=False)
-		lines = [{"catalog_item": ci, "qty": 1, "rate": 10}]
+		lines = [{"catalog_item": ci, "qty": 1, "rate": 10
+	}]
 		frappe.set_user("Guest")
 		try:
 			with self.assertRaises(frappe.ValidationError):
@@ -317,7 +327,8 @@ class TestOmnexaExperience(FrappeTestCase):
 	def _ensure_tax_rule(self):
 		if not frappe.db.exists("DocType", "Tax Rule"):
 			return
-		if frappe.db.exists("Tax Rule", {"company": self.company}):
+		if frappe.db.exists("Tax Rule", {"company": self.company
+	}):
 			return
 		from frappe.utils import add_years, today
 
@@ -325,14 +336,15 @@ class TestOmnexaExperience(FrappeTestCase):
 		frappe.get_doc(
 			{
 				"doctype": "Tax Rule",
-				"title": f"Default VAT {self.company}",
+				"title": f"Default VAT {self.company
+	}",
 				"company": self.company,
 				"valid_from": today(),
 				"valid_to": add_years(today(), 5),
 				"tax_type": "standard",
 				"rate": 0,
-				"account_head": tax_gl,
-			}
+				"account_head": tax_gl
+	}
 		).insert(ignore_permissions=True)
 
 	def test_guest_checkout_submit_creates_sales_invoice(self):
@@ -340,7 +352,8 @@ class TestOmnexaExperience(FrappeTestCase):
 		self._ensure_tax_rule()
 		ci = self._catalog("checkout-sku")
 		frappe.db.set_value("Catalog Item", ci, "published", 1, update_modified=False)
-		lines = [{"catalog_item": ci, "qty": 1, "rate": 42}]
+		lines = [{"catalog_item": ci, "qty": 1, "rate": 42
+	}]
 		checkout_key = f"checkout-idem-{frappe.generate_hash(length=6)}"
 		frappe.set_user("Guest")
 		try:
@@ -378,7 +391,8 @@ class TestOmnexaExperience(FrappeTestCase):
 			cart = create_guest_cart_web_order(
 				company=self.company,
 				idempotency_key="checkout-idem-2",
-				lines=[{"catalog_item": ci, "qty": 1, "rate": 1}],
+				lines=[{"catalog_item": ci, "qty": 1, "rate": 1
+	}],
 			)
 			with self.assertRaises(frappe.ValidationError):
 				submit_guest_web_order(
@@ -576,7 +590,8 @@ class TestOmnexaExperience(FrappeTestCase):
 			wo = frappe.new_doc("Web Order")
 			wo.company = self.company
 			wo.customer_email = "portal-list-unique@example.com"
-			wo.append("lines", {"catalog_item": ci, "qty": 1, "rate": 10})
+			wo.append("lines", {"catalog_item": ci, "qty": 1, "rate": 10
+	})
 			wo.insert(ignore_permissions=True)
 			with patch.object(frappe, "get_request_header", return_value=None):
 				with self.assertRaises(frappe.PermissionError):
@@ -604,7 +619,8 @@ class TestOmnexaExperience(FrappeTestCase):
 			wo = frappe.new_doc("Web Order")
 			wo.company = self.company
 			wo.customer_email = "a@example.com"
-			wo.append("lines", {"catalog_item": ci, "qty": 1, "rate": 1})
+			wo.append("lines", {"catalog_item": ci, "qty": 1, "rate": 1
+	})
 			wo.insert(ignore_permissions=True)
 			with patch.object(frappe, "get_request_header", return_value="Bearer portal-secret-2"):
 				with self.assertRaises(frappe.DoesNotExistError):
@@ -820,8 +836,8 @@ class TestOmnexaExperience(FrappeTestCase):
 			# Simulate a web request with query params.
 			frappe.form_dict = {
 				"ox_theme_preview": t.name,
-				"ox_preview_token": prev["token"],
-			}
+				"ox_preview_token": prev["token"]
+	}
 			before_request_theme_preview()
 
 			out = update_website_context({})

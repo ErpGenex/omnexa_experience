@@ -27,8 +27,8 @@ def _serialize_web_order_public(wo) -> dict:
 				"qty": flt(row.qty),
 				"rate": flt(row.rate),
 				"amount": flt(row.amount),
-				"tax_amount": flt(row.tax_amount),
-			}
+				"tax_amount": flt(row.tax_amount)
+	}
 		)
 	out = {
 		"name": wo.name,
@@ -39,7 +39,7 @@ def _serialize_web_order_public(wo) -> dict:
 		"customer_email": (wo.customer_email or "").strip(),
 		"grand_total": flt(wo.grand_total),
 		"lines": lines_out,
-		"sales_invoice": wo.sales_invoice or None,
+		"sales_invoice": wo.sales_invoice or None
 	}
 	return out
 

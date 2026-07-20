@@ -58,8 +58,7 @@ COMMERCE_REPORT_DISPLAY_NAMES: dict[str, tuple[str, ...]] = {
 	"commerce_revenue_disaggregation": ("Commerce Revenue Disaggregation",),
 	"commerce_order_cycle_time": ("Commerce Order Cycle Time",),
 	"commerce_web_order_line_mix": ("Commerce Web Order Line Mix",),
-	"commerce_booking_service_hours": ("Commerce Booking Service Hours",),
-}
+	"commerce_booking_service_hours": ("Commerce Booking Service Hours",)}
 
 
 def ensure_commerce_dashboard_charts() -> list[str]:
@@ -70,8 +69,8 @@ def ensure_commerce_dashboard_charts() -> list[str]:
 		_import_json(("dashboard_chart", slug, f"{slug}.json"))
 		fallback = {
 			"commerce_web_order_mix": "Commerce · Web Order Mix",
-			"commerce_booking_mix": "Commerce · Booking Mix",
-		}.get(slug)
+			"commerce_booking_mix": "Commerce · Booking Mix"
+	}.get(slug)
 		if fallback and frappe.db.exists("Dashboard Chart", fallback):
 			out.append(fallback)
 	return out
@@ -80,7 +79,8 @@ def ensure_commerce_dashboard_charts() -> list[str]:
 def sync_commerce_workspace() -> dict:
 	"""Ensure Commerce artifacts exist, then prune/save the workspace."""
 	if not frappe.db.exists("Workspace", "Commerce"):
-		return {"ok": False, "message": "commerce_workspace_missing"}
+		return {"ok": False, "message": "commerce_workspace_missing"
+	}
 
 	reports = ensure_commerce_reports()
 	charts = ensure_commerce_dashboard_charts()
@@ -89,7 +89,8 @@ def sync_commerce_workspace() -> dict:
 	prune_workspace_stale_links(ws)
 	ws.save(ignore_permissions=True)
 	frappe.db.commit()
-	return {"ok": True, "reports": reports, "charts": charts}
+	return {"ok": True, "reports": reports, "charts": charts
+	}
 
 
 @frappe.whitelist()

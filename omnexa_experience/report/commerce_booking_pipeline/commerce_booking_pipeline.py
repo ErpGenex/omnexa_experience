@@ -17,7 +17,8 @@ def execute(filters=None):
 	if not filters.get("from_date") or not filters.get("to_date"):
 		frappe.throw(_("From Date and To Date are required."), title=_("Filters"))
 
-	params = {"company": filters.company, "from_date": filters.from_date, "to_date": filters.to_date}
+	params = {"company": filters.company, "from_date": filters.from_date, "to_date": filters.to_date
+	}
 	conditions = [
 		"b.company = %(company)s",
 		"DATE(b.modified) BETWEEN %(from_date)s AND %(to_date)s",
@@ -57,9 +58,14 @@ def execute(filters=None):
 
 def _columns():
 	return [
-		{"label": _("Commerce segment"), "fieldname": "commerce_segment", "fieldtype": "Data", "width": 160},
-		{"label": _("Branch"), "fieldname": "branch", "fieldtype": "Data", "width": 140},
-		{"label": _("Bookable resource"), "fieldname": "bookable_resource", "fieldtype": "Data", "width": 180},
-		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 120},
-		{"label": _("Bookings"), "fieldname": "booking_count", "fieldtype": "Int", "width": 100},
+		{"label": _("Commerce segment"), "fieldname": "commerce_segment", "fieldtype": "Data", "width": 160
+	},
+		{"label": _("Branch"), "fieldname": "branch", "fieldtype": "Data", "width": 140
+	},
+		{"label": _("Bookable resource"), "fieldname": "bookable_resource", "fieldtype": "Data", "width": 180
+	},
+		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 120
+	},
+		{"label": _("Bookings"), "fieldname": "booking_count", "fieldtype": "Int", "width": 100
+	},
 	]

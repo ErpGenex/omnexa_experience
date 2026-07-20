@@ -60,8 +60,8 @@ def _serialize_draft_web_order(wo) -> dict[str, Any]:
 				"qty": flt(row.qty),
 				"rate": flt(row.rate),
 				"amount": flt(row.amount),
-				"tax_amount": flt(row.tax_amount),
-			}
+				"tax_amount": flt(row.tax_amount)
+	}
 		)
 	return {
 		"name": wo.name,
@@ -70,7 +70,7 @@ def _serialize_draft_web_order(wo) -> dict[str, Any]:
 		"idempotency_key": wo.idempotency_key or "",
 		"customer_email": (wo.customer_email or "").strip(),
 		"grand_total": flt(wo.grand_total),
-		"lines": lines_out,
+		"lines": lines_out
 	}
 
 
@@ -95,7 +95,8 @@ def list_published_catalog_items(
 
 	rows = frappe.get_all(
 		"Catalog Item",
-		filters={"company": company, "published": 1},
+		filters={"company": company, "published": 1
+	},
 		fields=["name", "slug", "title_en", "title_ar", "item_type"],
 		limit_start=start,
 		limit_page_length=page,
@@ -103,7 +104,8 @@ def list_published_catalog_items(
 		ignore_permissions=True,
 	)
 
-	return {"items": rows, "limit_start": start, "limit_page_length": page}
+	return {"items": rows, "limit_start": start, "limit_page_length": page
+	}
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
@@ -117,7 +119,8 @@ def get_published_catalog_item(company: str | None = None, slug: str | None = No
 	slug = str(slug).strip()
 	row = frappe.db.get_value(
 		"Catalog Item",
-		{"company": company, "slug": slug, "published": 1},
+		{"company": company, "slug": slug, "published": 1
+	},
 		["name", "slug", "title_en", "title_ar", "item_type"],
 		as_dict=True,
 	)
@@ -153,7 +156,8 @@ def create_guest_cart_web_order(
 
 	existing = frappe.db.get_value(
 		"Web Order",
-		{"company": company, "idempotency_key": key},
+		{"company": company, "idempotency_key": key
+	},
 		"name",
 	)
 	if existing:
@@ -210,8 +214,8 @@ def create_guest_cart_web_order(
 				"catalog_item": ci,
 				"qty": qty,
 				"rate": rate,
-				"tax_amount": flt(raw.get("tax_amount")),
-			},
+				"tax_amount": flt(raw.get("tax_amount"))
+	},
 		)
 
 	wo.insert(ignore_permissions=True)

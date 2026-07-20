@@ -17,10 +17,14 @@ from omnexa_core.omnexa_core.report_print.report_query_filters import (
 
 def execute(filters=None):
 	columns = [
-		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 200},
-		{"label": _("Currency (ISO 4217)"), "fieldname": "currency", "fieldtype": "Data", "width": 120},
-		{"label": _("Intents"), "fieldname": "intent_count", "fieldtype": "Int", "width": 100},
-		{"label": _("Amount total"), "fieldname": "amount_total", "fieldtype": "Currency", "width": 140},
+		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 200
+	},
+		{"label": _("Currency (ISO 4217)"), "fieldname": "currency", "fieldtype": "Data", "width": 120
+	},
+		{"label": _("Intents"), "fieldname": "intent_count", "fieldtype": "Int", "width": 100
+	},
+		{"label": _("Amount total"), "fieldname": "amount_total", "fieldtype": "Currency", "width": 140
+	},
 	]
 	filters = prepare_filters(filters)
 	conditions, params = sql_conditions(filters, "Payment Intent", date_field="creation", company=True, branch=True)

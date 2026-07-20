@@ -14,8 +14,8 @@ _BOOKING_TRANSITIONS = {
 	"Confirmed": {"CheckedIn", "Completed", "Cancelled"},
 	"CheckedIn": {"Completed", "Cancelled"},
 	"Completed": set(),
-	"Cancelled": set(),
-}
+	"Cancelled": set()
+	}
 
 
 def _cancel_expired_draft_holds(bookable_resource: str) -> None:
@@ -75,8 +75,7 @@ class Booking(Document):
 	def _assert_no_overlap(self):
 		filters = {
 			"bookable_resource": self.bookable_resource,
-			"status": ["in", list(_ACTIVE_OVERLAP_STATUSES)],
-		}
+			"status": ["in", list(_ACTIVE_OVERLAP_STATUSES)]}
 		if self.name:
 			filters["name"] = ["!=", self.name]
 		others = frappe.get_all(

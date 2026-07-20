@@ -31,7 +31,7 @@ def _serialize_booking_dict(d: dict) -> dict:
 		"customer_email": d.get("customer_email") or "",
 		"payment_intent": d.get("payment_intent") or None,
 		"status": d["status"],
-		"hold_expires_at": d.get("hold_expires_at"),
+		"hold_expires_at": d.get("hold_expires_at")
 	}
 
 
@@ -46,15 +46,15 @@ def _serialize_booking_doc(b) -> dict:
 			"customer_email": b.customer_email,
 			"payment_intent": b.payment_intent,
 			"status": b.status,
-			"hold_expires_at": getattr(b, "hold_expires_at", None),
-		}
+			"hold_expires_at": getattr(b, "hold_expires_at", None)}
 	)
 
 
 def _fetch_booking_dict(name: str, company: str) -> dict | None:
 	rows = frappe.get_all(
 		"Booking",
-		filters={"name": name, "company": company},
+		filters={"name": name, "company": company
+	},
 		fields=[
 			"name",
 			"company",
@@ -80,7 +80,8 @@ def list_bookable_resources(company: str | None = None):
 		frappe.throw(_("A valid company is required."), title=_("Booking"))
 	rows = frappe.get_all(
 		"Bookable Resource",
-		filters={"company": company},
+		filters={"company": company
+	},
 		fields=[
 			"name",
 			"resource_name",
@@ -91,7 +92,8 @@ def list_bookable_resources(company: str | None = None):
 		order_by="resource_name asc",
 		ignore_permissions=True,
 	)
-	return {"resources": rows}
+	return {"resources": rows
+	}
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
@@ -124,13 +126,13 @@ def list_confirmed_bookings_for_resource(
 			"bookable_resource": bookable_resource,
 			"status": "Confirmed",
 			"start_datetime": ["<", end],
-			"end_datetime": [">", start],
-		},
+			"end_datetime": [">", start]},
 		fields=["name", "start_datetime", "end_datetime", "customer_email"],
 		order_by="start_datetime asc",
 		ignore_permissions=True,
 	)
-	return {"bookings": rows}
+	return {"bookings": rows
+	}
 
 
 def _create_guest_booking_impl(

@@ -18,7 +18,8 @@ def execute(filters=None):
 	if not filters.get("from_date") or not filters.get("to_date"):
 		frappe.throw(_("From Date and To Date are required."), title=_("Filters"))
 
-	params = {"company": filters.company, "from_date": filters.from_date, "to_date": filters.to_date}
+	params = {"company": filters.company, "from_date": filters.from_date, "to_date": filters.to_date
+	}
 	conditions = [
 		"b.company = %(company)s",
 		"b.status = 'Completed'",
@@ -65,11 +66,18 @@ def execute(filters=None):
 
 def _columns():
 	return [
-		{"label": _("Commerce segment"), "fieldname": "commerce_segment", "fieldtype": "Data", "width": 160},
-		{"label": _("Branch"), "fieldname": "branch", "fieldtype": "Data", "width": 140},
-		{"label": _("Bookable resource"), "fieldname": "bookable_resource", "fieldtype": "Data", "width": 180},
-		{"label": _("Completed bookings"), "fieldname": "completed_bookings", "fieldtype": "Int", "width": 140},
-		{"label": _("Service minutes (total)"), "fieldname": "service_minutes_total", "fieldtype": "Float", "width": 160},
-		{"label": _("Service minutes (avg)"), "fieldname": "service_minutes_avg", "fieldtype": "Float", "width": 160},
-		{"label": _("Service hours (total)"), "fieldname": "service_hours_total", "fieldtype": "Float", "width": 150},
+		{"label": _("Commerce segment"), "fieldname": "commerce_segment", "fieldtype": "Data", "width": 160
+	},
+		{"label": _("Branch"), "fieldname": "branch", "fieldtype": "Data", "width": 140
+	},
+		{"label": _("Bookable resource"), "fieldname": "bookable_resource", "fieldtype": "Data", "width": 180
+	},
+		{"label": _("Completed bookings"), "fieldname": "completed_bookings", "fieldtype": "Int", "width": 140
+	},
+		{"label": _("Service minutes (total)"), "fieldname": "service_minutes_total", "fieldtype": "Float", "width": 160
+	},
+		{"label": _("Service minutes (avg)"), "fieldname": "service_minutes_avg", "fieldtype": "Float", "width": 160
+	},
+		{"label": _("Service hours (total)"), "fieldname": "service_hours_total", "fieldtype": "Float", "width": 150
+	},
 	]

@@ -18,7 +18,8 @@ def execute(filters=None):
 	if not filters.get("from_date") or not filters.get("to_date"):
 		frappe.throw(_("From Date and To Date are required."), title=_("Filters"))
 
-	params = {"company": filters.company, "from_date": filters.from_date, "to_date": filters.to_date}
+	params = {"company": filters.company, "from_date": filters.from_date, "to_date": filters.to_date
+	}
 	conditions = [
 		"wo.company = %(company)s",
 		"wo.docstatus = 1",
@@ -76,21 +77,26 @@ def execute(filters=None):
 
 def _columns():
 	return [
-		{"label": _("Commerce segment"), "fieldname": "commerce_segment", "fieldtype": "Data", "width": 160},
-		{"label": _("Order channel"), "fieldname": "order_channel", "fieldtype": "Data", "width": 120},
-		{"label": _("Branch"), "fieldname": "branch", "fieldtype": "Data", "width": 140},
-		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 120},
-		{"label": _("Orders"), "fieldname": "order_count", "fieldtype": "Int", "width": 90},
+		{"label": _("Commerce segment"), "fieldname": "commerce_segment", "fieldtype": "Data", "width": 160
+	},
+		{"label": _("Order channel"), "fieldname": "order_channel", "fieldtype": "Data", "width": 120
+	},
+		{"label": _("Branch"), "fieldname": "branch", "fieldtype": "Data", "width": 140
+	},
+		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 120
+	},
+		{"label": _("Orders"), "fieldname": "order_count", "fieldtype": "Int", "width": 90
+	},
 		{
 			"label": _("Avg days to invoice (proxy)"),
 			"fieldname": "avg_days_to_invoice_proxy",
 			"fieldtype": "Float",
-			"width": 170,
-		},
+			"width": 170
+	},
 		{
 			"label": _("Avg days to fulfillment (proxy)"),
 			"fieldname": "avg_days_to_fulfillment_proxy",
 			"fieldtype": "Float",
-			"width": 190,
-		},
+			"width": 190
+	},
 	]

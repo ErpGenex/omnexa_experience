@@ -115,7 +115,8 @@ def update_website_context(context: dict):
 	if HEAD_MARKER in head:
 		return {}
 
-	return {"head_html": head + block}
+	return {"head_html": head + block
+	}
 
 
 @frappe.whitelist(methods=["GET"])
@@ -135,7 +136,8 @@ def preview_theme_head(theme: str | None = None, company: str | None = None):
 		where name = %(name)s
 		limit 1
 		""",
-		{"name": theme},
+		{"name": theme
+	},
 		as_dict=True,
 	)
 	row = row_list[0] if row_list else None
@@ -150,5 +152,5 @@ def preview_theme_head(theme: str | None = None, company: str | None = None):
 		"company": row["company"],
 		"head_html": head_html,
 		"has_tokens": bool(_style_block_for_row(row)),
-		"has_brand_assets": bool(_brand_links_html(row)),
+		"has_brand_assets": bool(_brand_links_html(row))
 	}

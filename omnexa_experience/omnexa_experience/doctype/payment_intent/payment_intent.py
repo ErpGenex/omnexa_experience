@@ -9,11 +9,12 @@ _PAYMENT_INTENT_TRANSITIONS = {
 	"requires_payment_method": {"requires_confirmation", "processing", "canceled", "failed"},
 	"requires_confirmation": {"processing", "canceled", "failed"},
 	"processing": {"succeeded", "failed", "canceled"},
-	"succeeded": {"refunded"},
+	"succeeded": {"refunded"
+	},
 	"failed": set(),
 	"canceled": set(),
-	"refunded": set(),
-}
+	"refunded": set()
+	}
 
 
 class PaymentIntent(Document):

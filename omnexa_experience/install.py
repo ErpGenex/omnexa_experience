@@ -37,7 +37,8 @@ def _ensure_portal_roles():
 		if frappe.db.exists("Role", role_name):
 			continue
 		doc = frappe.new_doc("Role")
-		doc.update({"role_name": role_name, "desk_access": 0, "two_factor_auth": 0})
+		doc.update({"role_name": role_name, "desk_access": 0, "two_factor_auth": 0
+	})
 		doc.insert(ignore_permissions=True)
 
 
@@ -47,7 +48,8 @@ def _ensure_default_portal_hub():
 	for company in frappe.get_all("Company", pluck="name", limit=5):
 		if frappe.db.exists("Experience Portal Hub", company):
 			continue
-		branch = frappe.db.get_value("Branch", {"company": company}, "name")
+		branch = frappe.db.get_value("Branch", {"company": company
+	}, "name")
 		doc = frappe.new_doc("Experience Portal Hub")
 		doc.company = company
 		doc.default_branch = branch
@@ -64,7 +66,8 @@ def _ensure_default_theme():
 		return
 	row = frappe.db.get_value(
 		"Experience Tenant Theme",
-		{"company": company, "theme_preset": "erpgenex_theme_0426"},
+		{"company": company, "theme_preset": "erpgenex_theme_0426"
+	},
 		"name",
 	)
 	if row:
@@ -72,8 +75,10 @@ def _ensure_default_theme():
 	doc = frappe.new_doc("Experience Tenant Theme")
 	doc.company = company
 	doc.theme_preset = "erpgenex_theme_0426"
-	doc.apply_to_desk = 0 if frappe.db.exists("Experience Tenant Theme", {"company": company, "apply_to_desk": 1}) else 1
-	doc.apply_to_public_site = 0 if frappe.db.exists("Experience Tenant Theme", {"apply_to_public_site": 1}) else 1
+	doc.apply_to_desk = 0 if frappe.db.exists("Experience Tenant Theme", {"company": company, "apply_to_desk": 1
+	}) else 1
+	doc.apply_to_public_site = 0 if frappe.db.exists("Experience Tenant Theme", {"apply_to_public_site": 1
+	}) else 1
 	doc.insert(ignore_permissions=True)
 
 

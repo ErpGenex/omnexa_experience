@@ -12,15 +12,16 @@ _WEB_ORDER_POST_SUBMIT_TRANSITIONS = {
 	"Invoiced": {"Fulfilled", "Cancelled"},
 	"Fulfilled": {"Closed", "Cancelled"},
 	"Closed": set(),
-	"Cancelled": set(),
-}
+	"Cancelled": set()
+	}
 
 
 def _default_income_gl(company: str) -> str | None:
 	"""Prefer a leaf **Income** GL for the company; otherwise any non-group GL."""
 	acc = frappe.db.get_value(
 		"GL Account",
-		{"company": company, "is_group": 0, "account_type": "Income"},
+		{"company": company, "is_group": 0, "account_type": "Income"
+	},
 		"name",
 		order_by="account_number,name",
 	)
@@ -28,7 +29,8 @@ def _default_income_gl(company: str) -> str | None:
 		return acc
 	return frappe.db.get_value(
 		"GL Account",
-		{"company": company, "is_group": 0},
+		{"company": company, "is_group": 0
+	},
 		"name",
 		order_by="account_number,name",
 	)
@@ -74,7 +76,8 @@ class WebOrder(Document):
 			except Exception:
 				branch = frappe.db.get_value(
 					"Branch",
-					{"company": self.company, "status": "Active"},
+					{"company": self.company, "status": "Active"
+	},
 					"name",
 					order_by="is_head_office desc",
 				) or ""
@@ -90,8 +93,8 @@ class WebOrder(Document):
 					"qty": row.qty,
 					"rate": row.rate,
 					"amount": row.amount,
-					"income_account": income_acc,
-				},
+					"income_account": income_acc
+	},
 			)
 		si.insert(ignore_permissions=True)
 		si.submit()
@@ -140,7 +143,8 @@ class WebOrder(Document):
 	def _validate_idempotency(self):
 		if not self.idempotency_key:
 			return
-		filters = {"company": self.company, "idempotency_key": self.idempotency_key}
+		filters = {"company": self.company, "idempotency_key": self.idempotency_key
+	}
 		if self.name:
 			filters["name"] = ["!=", self.name]
 		if frappe.get_all("Web Order", filters=filters, limit=1):

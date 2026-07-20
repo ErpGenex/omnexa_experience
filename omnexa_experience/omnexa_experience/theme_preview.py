@@ -58,13 +58,14 @@ def create_theme_preview_token(theme: str | None = None, company: str | None = N
 	token = secrets.token_urlsafe(24)
 	frappe.cache().set_value(
 		_cache_key(token),
-		{"theme": row["name"], "company": row["company"]},
+		{"theme": row["name"], "company": row["company"]
+	},
 		expires_in_sec=_PREVIEW_TOKEN_TTL_SECONDS,
 	)
 	return {
 		"token": token,
 		"ttl_seconds": _PREVIEW_TOKEN_TTL_SECONDS,
-		"query": {"ox_theme_preview": row["name"], "ox_preview_token": token},
+		"query": {"ox_theme_preview": row["name"], "ox_preview_token": token}
 	}
 
 

@@ -162,7 +162,8 @@ class ExperienceTenantTheme(Document):
 				where coalesce(apply_to_public_site, 0) = 1
 					and name != %(name)s
 				""",
-				{"name": self.name or ""},
+				{"name": self.name or ""
+	},
 			)
 		if cint(getattr(self, "apply_to_desk", 0)):
 			_ensure_omnexa_desk_theme_runtime_on()
@@ -174,7 +175,8 @@ class ExperienceTenantTheme(Document):
 					and company = %(company)s
 					and name != %(name)s
 				""",
-				{"company": self.company, "name": self.name or ""},
+				{"company": self.company, "name": self.name or ""
+	},
 			)
 
 
@@ -219,7 +221,7 @@ def _theme_snapshot(doc) -> dict:
 		"favicon_url": doc.favicon_url or "",
 		"published_at": doc.published_at,
 		"published_by": doc.published_by or "",
-		"publish_note": doc.publish_note or "",
+		"publish_note": doc.publish_note or ""
 	}
 
 
@@ -234,7 +236,8 @@ def publish_theme(theme: str | None = None, company: str | None = None, note: st
 	doc.apply_to_public_site = 1
 	_stamp_publish(doc, note=note)
 	doc.save(ignore_permissions=True)
-	return {"theme": doc.name, "company": doc.company, "published_at": doc.published_at}
+	return {"theme": doc.name, "company": doc.company, "published_at": doc.published_at
+	}
 
 
 @frappe.whitelist(methods=["POST"])
@@ -244,7 +247,8 @@ def rollback_theme(company: str | None = None, note: str | None = None):
 	_assert_theme_admin()
 	if not company or not frappe.db.exists("Company", company):
 		frappe.throw(_("A valid company is required."), title=_("Theme"))
-	current = frappe.db.get_value("Experience Tenant Theme", {"company": company, "apply_to_public_site": 1}, "name")
+	current = frappe.db.get_value("Experience Tenant Theme", {"company": company, "apply_to_public_site": 1
+	}, "name")
 	rows = frappe.get_all(
 		"Experience Tenant Theme",
 		filters={"company": company, "published_at": ("is", "set")},
@@ -294,7 +298,8 @@ def list_theme_publish_history(company: str | None = None, limit_page_length: in
 		limit_page_length=page,
 		ignore_permissions=True,
 	)
-	return {"history": rows, "limit_page_length": page}
+	return {"history": rows, "limit_page_length": page
+	}
 
 
 @frappe.whitelist(methods=["GET"])
@@ -339,12 +344,13 @@ def compare_themes(theme_a: str | None = None, theme_b: str | None = None, compa
 	diffs = []
 	for k in keys:
 		if (snap_a.get(k) or "") != (snap_b.get(k) or ""):
-			diffs.append({"field": k, "a": snap_a.get(k), "b": snap_b.get(k)})
+			diffs.append({"field": k, "a": snap_a.get(k), "b": snap_b.get(k)
+	})
 	return {
 		"theme_a": snap_a,
 		"theme_b": snap_b,
 		"diff_count": len(diffs),
-		"diffs": diffs,
+		"diffs": diffs
 	}
 
 
@@ -391,7 +397,8 @@ def activate_desk_theme(theme: str | None = None):
 	doc = _get_theme_doc(theme)
 	doc.apply_to_desk = 1
 	doc.save(ignore_permissions=True)
-	return {"ok": True, "name": doc.name, "company": doc.company}
+	return {"ok": True, "name": doc.name, "company": doc.company
+	}
 
 
 @frappe.whitelist(methods=["GET"])
@@ -400,7 +407,8 @@ def export_theme_json(theme: str | None = None):
 	"""Export a snapshot suitable for backup / import."""
 	_assert_theme_admin()
 	doc = _get_theme_doc(theme)
-	return {"ok": True, "snapshot": _theme_snapshot(doc)}
+	return {"ok": True, "snapshot": _theme_snapshot(doc)
+	}
 
 
 @frappe.whitelist(methods=["POST"])
@@ -417,11 +425,13 @@ def import_theme_json(theme: str | None = None, payload: str | dict | None = Non
 		doc = _get_theme_doc(theme)
 		_apply_theme_payload(doc, data)
 		doc.save(ignore_permissions=True)
-		return {"ok": True, "name": doc.name}
+		return {"ok": True, "name": doc.name
+	}
 	company = data.get("company")
 	if not company or not frappe.db.exists("Company", company):
 		frappe.throw(_("Payload must include a valid company for new themes."), title=_("Theme"))
 	doc = frappe.new_doc("Experience Tenant Theme")
 	_apply_theme_payload(doc, data)
 	doc.insert(ignore_permissions=True)
-	return {"ok": True, "name": doc.name}
+	return {"ok": True, "name": doc.name
+	}

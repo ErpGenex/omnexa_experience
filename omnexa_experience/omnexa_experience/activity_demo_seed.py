@@ -78,8 +78,7 @@ CATALOG_BY_ACTIVITY: dict[str, list[tuple[str, str, str, str]]] = {
 	"General": [
 		("starter-service", "Starter Service Package", "باقة خدمات أساسية", "service"),
 		("starter-product", "Starter Product Bundle", "باقة منتجات أساسية", "product"),
-	],
-}
+	]}
 
 EDUCATION_PROGRAMS: list[tuple[str, str, str]] = [
 	("CS-BSC", "Computer Science BSc", "Bachelor"),
@@ -106,10 +105,12 @@ def _resolve_branch(company: str, branch: str | None) -> str:
 		if frappe.db.get_value("Branch", branch, "company") != company:
 			frappe.throw(_("Branch does not belong to company."))
 		return branch
-	head = frappe.db.get_value("Branch", {"company": company, "is_head_office": 1}, "name")
+	head = frappe.db.get_value("Branch", {"company": company, "is_head_office": 1
+	}, "name")
 	if head:
 		return head
-	any_branch = frappe.db.get_value("Branch", {"company": company}, "name", order_by="creation asc")
+	any_branch = frappe.db.get_value("Branch", {"company": company
+	}, "name", order_by="creation asc")
 	if not any_branch:
 		frappe.throw(_("Create at least one branch for this company first."))
 	return any_branch
@@ -133,7 +134,7 @@ def _hub_branding(activity: str, company: str) -> dict:
 		"hero_image": _hero_for_activity(activity),
 		"contact_phone": "+966 50 000 0000",
 		"contact_email": "info@example.com",
-		"follow_company_activity": 1,
+		"follow_company_activity": 1
 	}
 
 
@@ -149,8 +150,7 @@ def _ensure_portal_hub(company: str, branch: str, activity: str) -> frappe.Docum
 				"is_enabled": 1,
 				"default_branch": branch,
 				"site_slug": doc.site_slug or slug,
-				**branding,
-			}
+				**branding}
 		)
 		doc.save(ignore_permissions=True)
 		return doc
@@ -162,8 +162,7 @@ def _ensure_portal_hub(company: str, branch: str, activity: str) -> frappe.Docum
 			"default_branch": branch,
 			"is_enabled": 1,
 			"site_slug": slug,
-			**branding,
-		}
+			**branding}
 	)
 	doc.insert(ignore_permissions=True)
 	return doc
@@ -178,12 +177,14 @@ def _upsert_catalog_item(
 	item_type: str,
 ) -> str:
 	marker_slug = f"{DEMO_MARKER}{slug}".lower()
-	existing = frappe.db.get_value("Catalog Item", {"company": company, "slug": marker_slug}, "name")
+	existing = frappe.db.get_value("Catalog Item", {"company": company, "slug": marker_slug
+	}, "name")
 	if existing:
 		frappe.db.set_value(
 			"Catalog Item",
 			existing,
-			{"published": 1, "title_en": title_en, "title_ar": title_ar, "item_type": item_type},
+			{"published": 1, "title_en": title_en, "title_ar": title_ar, "item_type": item_type
+	},
 			update_modified=False,
 		)
 		return existing
@@ -193,11 +194,12 @@ def _upsert_catalog_item(
 			"company": company,
 			"commerce_segment": activity,
 			"slug": marker_slug,
-			"title_en": f"{DEMO_MARKER} {title_en}",
+			"title_en": f"{DEMO_MARKER} {title_en
+	}",
 			"title_ar": title_ar,
 			"item_type": item_type,
-			"published": 1,
-		}
+			"published": 1
+	}
 	)
 	doc.insert(ignore_permissions=True)
 	return doc.name
@@ -205,32 +207,36 @@ def _upsert_catalog_item(
 
 def _seed_catalog_demo(company: str, activity: str) -> dict:
 	if not frappe.db.exists("DocType", "Catalog Item"):
-		return {"skipped": True, "reason": "Catalog Item DocType missing"}
+		return {"skipped": True, "reason": "Catalog Item DocType missing"
+	}
 	rows = CATALOG_BY_ACTIVITY.get(activity) or CATALOG_BY_ACTIVITY.get("General", [])
 	created: list[str] = []
 	for slug, title_en, title_ar, item_type in rows:
 		created.append(_upsert_catalog_item(company, activity, slug, title_en, title_ar, item_type))
-	return {"catalog_items": created, "count": len(created)}
+	return {"catalog_items": created, "count": len(created)
+	}
 
 
 def _seed_education_demo(company: str, branch: str, force: int) -> dict:
 	if "omnexa_education" not in (frappe.get_installed_apps() or []):
-		return {"skipped": True, "reason": "omnexa_education not installed"}
+		return {"skipped": True, "reason": "omnexa_education not installed"
+	}
 	if not frappe.db.exists("DocType", "Education Institution"):
-		return {"skipped": True, "reason": "Education Institution DocType missing"}
+		return {"skipped": True, "reason": "Education Institution DocType missing"
+	}
 
 	from omnexa_education.education_demo.education_demo_seed import _resolve_company_branch, seed_education_demo
 
 	company, branch = _resolve_company_branch(company, branch)
 	if not force:
-		existing = frappe.db.get_value("Education Institution", {"company": company}, "name")
+		existing = frappe.db.get_value("Education Institution", {"company": company
+	}, "name")
 		if existing:
 			return {
 				"institution": existing,
 				"message": "already_exists",
 				"site_path": activity_site_path("Education"),
-				"site_url": build_activity_site_url(company=company, activity="Education", branch=branch),
-			}
+				"site_url": build_activity_site_url(company=company, activity="Education", branch=branch)}
 
 	result = seed_education_demo(company=company, branch=branch, institution_type="University")
 	result["site_path"] = activity_site_path("Education")
@@ -241,14 +247,16 @@ def _seed_education_demo(company: str, branch: str, force: int) -> dict:
 def _seed_tourism_demo(company: str, branch: str) -> dict:
 	out: dict = {}
 	if "omnexa_tourism" not in (frappe.get_installed_apps() or []):
-		return {"skipped": True, "reason": "omnexa_tourism not installed"}
+		return {"skipped": True, "reason": "omnexa_tourism not installed"
+	}
 
 	room_types: list[str] = []
 	if frappe.db.exists("DocType", "Tourism Room Type"):
 		for code, name, rate in TOURISM_ROOMS:
 			type_code = f"{DEMO_MARKER}{code}"
 			existing = frappe.db.get_value(
-				"Tourism Room Type", {"company": company, "branch": branch, "type_code": type_code}, "name"
+				"Tourism Room Type", {"company": company, "branch": branch, "type_code": type_code
+	}, "name"
 			)
 			if existing:
 				room_types.append(existing)
@@ -257,13 +265,14 @@ def _seed_tourism_demo(company: str, branch: str) -> dict:
 				{
 					"doctype": "Tourism Room Type",
 					"type_code": type_code,
-					"type_name": f"{DEMO_MARKER} {name}",
+					"type_name": f"{DEMO_MARKER} {name
+	}",
 					"company": company,
 					"branch": branch,
 					"rack_rate": rate,
 					"max_occupancy": 2,
-					"status": "Active",
-				}
+					"status": "Active"
+	}
 			)
 			doc.insert(ignore_permissions=True)
 			room_types.append(doc.name)
@@ -273,7 +282,8 @@ def _seed_tourism_demo(company: str, branch: str) -> dict:
 				unit_code = f"{DEMO_MARKER}R{idx:02d}"
 				existing_unit = frappe.db.get_value(
 					"Tourism Room Unit",
-					{"company": company, "branch": branch, "unit_code": unit_code},
+					{"company": company, "branch": branch, "unit_code": unit_code
+	},
 					"name",
 				)
 				if existing_unit:
@@ -282,13 +292,14 @@ def _seed_tourism_demo(company: str, branch: str) -> dict:
 					{
 						"doctype": "Tourism Room Unit",
 						"unit_code": unit_code,
-						"unit_name": f"{DEMO_MARKER} Room {idx}",
+						"unit_name": f"{DEMO_MARKER} Room {idx
+	}",
 						"company": company,
 						"branch": branch,
 						"room_type": rt,
 						"capacity": 2,
-						"status": "Available",
-					}
+						"status": "Available"
+	}
 				).insert(ignore_permissions=True)
 
 	out["room_types"] = room_types
@@ -314,7 +325,8 @@ def _seed_healthcare_demo(company: str, branch: str, patients: int, force: int) 
 		frappe.db.set_value(
 			"Healthcare Branch Website",
 			branch,
-			{"hero_image": _healthcare_demo_hero_image()},
+			{"hero_image": _healthcare_demo_hero_image()
+	},
 			update_modified=False,
 		)
 	slug = frappe.db.get_value("Healthcare Branch Website", branch, "site_slug")
@@ -326,13 +338,15 @@ def _seed_healthcare_demo(company: str, branch: str, patients: int, force: int) 
 
 def _seed_construction_demo(company: str, branch: str) -> dict:
 	if "omnexa_construction" not in (frappe.get_installed_apps() or []):
-		return {"skipped": True}
+		return {"skipped": True
+	}
 	try:
 		from omnexa_construction.utils.demo_seed import seed_construction_portfolio_demo
 
 		return seed_construction_portfolio_demo(company, branch=branch, force=0)
 	except Exception as exc:
-		return {"skipped": True, "error": str(exc)}
+		return {"skipped": True, "error": str(exc)
+	}
 
 
 @frappe.whitelist()
@@ -360,7 +374,7 @@ def seed_company_activity_website(
 		"business_activity": activity,
 		"portal_hub": hub.name,
 		"site_slug": hub.site_slug,
-		"base_path": activity_site_path(activity),
+		"base_path": activity_site_path(activity)
 	}
 
 	if activity == "Healthcare":

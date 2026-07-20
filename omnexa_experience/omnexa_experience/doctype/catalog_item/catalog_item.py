@@ -8,7 +8,8 @@ from frappe.model.document import Document
 
 class CatalogItem(Document):
 	def validate(self):
-		filters = {"company": self.company, "slug": self.slug}
+		filters = {"company": self.company, "slug": self.slug
+	}
 		if self.name:
 			filters["name"] = ["!=", self.name]
 		if frappe.get_all("Catalog Item", filters=filters, limit=1):

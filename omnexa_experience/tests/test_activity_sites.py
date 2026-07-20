@@ -25,7 +25,8 @@ class TestActivitySites(FrappeTestCase):
 			frappe.db.set_value(
 				"Experience Portal Hub",
 				self.company,
-				{"is_enabled": 1, "site_slug": "test-activity-site", "follow_company_activity": 1},
+				{"is_enabled": 1, "site_slug": "test-activity-site", "follow_company_activity": 1
+	},
 			)
 		else:
 			frappe.get_doc(
@@ -34,8 +35,8 @@ class TestActivitySites(FrappeTestCase):
 					"company": self.company,
 					"is_enabled": 1,
 					"site_slug": "test-activity-site",
-					"follow_company_activity": 1,
-				}
+					"follow_company_activity": 1
+	}
 			).insert(ignore_permissions=True)
 
 	def tearDown(self):

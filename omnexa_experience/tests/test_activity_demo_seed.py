@@ -15,7 +15,8 @@ class TestActivityDemoSeed(FrappeTestCase):
 			self.skipTest("No company")
 		self.branch = frappe.db.get_value(
 			"Branch",
-			{"company": self.company},
+			{"company": self.company
+	},
 			"name",
 			order_by="is_head_office desc, creation asc",
 		)

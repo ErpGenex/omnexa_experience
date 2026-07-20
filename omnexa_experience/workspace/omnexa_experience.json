@@ -1,0 +1,52 @@
+{
+    "name": "Omnexa Experience",
+    "module": "omnexa_experience",
+    "is_standard": 1,
+    "shortcuts": [],
+    "links": [
+        {
+            "label": "Omnexa Experience List",
+            "name": "omnexa_experience",
+            "type": "List",
+            "link_to": "omnexa_experience",
+            "onboard": 1
+        }
+    ],
+    "onboarding": [],
+    "charts": [
+        {
+            "label": "Activity Chart",
+            "chart_name": "omnexa_experience_activity",
+            "chart_type": "Line",
+            "is_standard": 1
+        }
+    ],
+    "number_cards": [
+        {
+            "label": "Total Records",
+            "number_card_name": "omnexa_experience_total",
+            "number_card_doc_type": "Number Card",
+            "is_standard": 1
+        }
+    ],
+    "reports": [
+        {
+            "label": "Omnexa Experience Report",
+            "name": "omnexa_experience_report",
+            "type": "Report",
+            "is_standard": 1
+        }
+    ],
+    "operations": [
+        {
+            "label": "Create Omnexa Experience",
+            "name": "create_omnexa_experience",
+            "type": "Action",
+            "is_standard": 1
+        }
+    ],
+    "card": {
+        "card_name": "omnexa_experience",
+        "card_style": "Default"
+    }
+}
