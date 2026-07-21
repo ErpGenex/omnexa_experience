@@ -617,6 +617,14 @@ def build_activity_site_url(
 	activity = activity or get_company_business_activity(company)
 	path = activity_site_path(activity)
 
+	# Use dynamic URL from request to capture correct port automatically
+	def _build_url(path_with_query: str) -> str:
+		if frappe.request and frappe.request.url:
+			from urllib.parse import urlparse
+			parsed = urlparse(frappe.request.url)
+			return f"{parsed.scheme}://{parsed.netloc}{path_with_query}"
+		return get_url(path_with_query)
+
 	# Healthcare uses Healthcare Branch Website slug when available
 	if activity == "Healthcare" and branch and frappe.db.exists("DocType", "Healthcare Branch Website"):
 		hospital_slug = frappe.db.get_value(
@@ -626,11 +634,11 @@ def build_activity_site_url(
 			"site_slug",
 		)
 		if hospital_slug:
-			return get_url(f"{path}?site={hospital_slug}")
+			return _build_url(f"{path}?site={hospital_slug}")
 
 	if site_slug:
-		return get_url(f"{path}?site={site_slug}")
-	return get_url(f"{path}{_query_suffix(company=company, branch=branch)}")
+		return _build_url(f"{path}?site={site_slug}")
+	return _build_url(f"{path}{_query_suffix(company=company, branch=branch)}")
 
 
 def resolve_public_site_url(

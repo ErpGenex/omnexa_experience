@@ -1,0 +1,114 @@
+{% extends "templates/web.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_content %}
+
+<div class="external-portal-links-container">
+	<div class="container">
+		<div class="row mb-4">
+			<div class="col-md-12">
+				<h1>{{ title }}</h1>
+				<p class="text-muted">Manage external portal links for applications and role-based portals</p>
+			</div>
+		</div>
+
+		<div class="row mb-4">
+			<div class="col-md-12">
+				<button class="btn btn-primary" onclick="create_new_link()">
+					<i class="fa fa-plus"></i> Add External Portal Link
+				</button>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-body">
+						<table class="table table-bordered">
+							<thead>
+								<tr>
+									<th>Portal Title</th>
+									<th>Application</th>
+									<th>Role</th>
+									<th>Portal Type</th>
+									<th>External URL</th>
+									<th>Active</th>
+									<th>Priority</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for link in links %}
+								<tr>
+									<td>{{ link.portal_title }}</td>
+									<td>{{ link.app_name }}</td>
+									<td>{{ link.role_name }}</td>
+									<td>{{ link.portal_type }}</td>
+									<td>
+										<a href="{{ link.external_url }}" target="_blank" class="btn-link">
+											{{ link.external_url[:50] }}{% if link.external_url|length > 50 %}...{% endif %}
+										</a>
+									</td>
+									<td>
+										{% if link.is_active %}
+										<span class="label label-success">Active</span>
+										{% else %}
+										<span class="label label-default">Inactive</span>
+										{% endif %}
+									</td>
+									<td>{{ link.priority }}</td>
+									<td>
+										<button class="btn btn-sm btn-default" onclick="edit_link('{{ link.name }}')">
+											<i class="fa fa-edit"></i>
+										</button>
+										<button class="btn btn-sm btn-danger" onclick="delete_link('{{ link.name }}')">
+											<i class="fa fa-trash"></i>
+										</button>
+									</td>
+								</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+function create_new_link() {
+	frappe.set_route('Form', 'External Portal Link', 'new');
+}
+
+function edit_link(name) {
+	frappe.set_route('Form', 'External Portal Link', name);
+}
+
+function delete_link(name) {
+	if (confirm('Are you sure you want to delete this external portal link?')) {
+		frappe.call({
+			method: 'frappe.client.delete',
+			args: {
+				doctype: 'External Portal Link',
+				name: name
+			},
+			callback: function(r) {
+				if (r.message) {
+					location.reload();
+				}
+			}
+		});
+	}
+}
+</script>
+
+<style>
+.external-portal-links-container {
+	padding: 20px 0;
+}
+.external-portal-links-container .panel {
+	margin-top: 20px;
+}
+</style>
+{% endblock %}
+	<arg_value><tool_call>EmptyFile</arg_key><arg_value>false

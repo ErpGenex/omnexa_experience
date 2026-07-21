@@ -116,7 +116,13 @@ def build_portal_urls(
 ) -> dict:
 	q = f"site={site_slug}" if site_slug else f"company={company}"
 	suffix = f"?{q}"
-	base = get_url("/portal")
+	# Use dynamic URL from request to capture correct port automatically
+	if frappe.request and frappe.request.url:
+		from urllib.parse import urlparse
+		parsed = urlparse(frappe.request.url)
+		base = f"{parsed.scheme}://{parsed.netloc}/portal"
+	else:
+		base = get_url("/portal")
 	urls = {
 		"home": f"{base}{suffix}",
 		"patient": f"{base}/patient{suffix}",
