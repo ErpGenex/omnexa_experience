@@ -45,8 +45,8 @@ doctype_js = {
 website_route_rules = [
 	{"from_route": "/portal/vertical/<vertical>", "to_route": "portal/vertical"},
 	{"from_route": "/portal/<path:path>", "to_route": "portal/<path>"},
-	{"from_route": "/store/<path:path>", "to_route": "store/<path>"},
-	{"from_route": "/store", "to_route": "store"},
+	{"from_route": "/store", "to_route": "saas"},
+	{"from_route": "/store/<path:path>", "to_route": "saas/<path:path>"},
 ]
 
 role_home_page = {
