@@ -11,11 +11,15 @@ import frappe
 
 try:
 	from omnexa_core.omnexa_core.app_visibility import _normalize_company_activity
+	from omnexa_core.omnexa_core.company_activity_utils import first_company_activity_value
 except Exception:
 	def _normalize_company_activity(raw: str | None) -> str:
 		if not raw or not str(raw).strip():
 			return "General"
 		return str(raw).split("(")[0].strip() or "General"
+
+	def first_company_activity_value(company: str | None) -> str:
+		return "General"
 
 
 @dataclass(frozen=True)
@@ -188,17 +192,7 @@ def installed_apps() -> set[str]:
 def get_company_business_activity(company: str) -> str:
 	if not company or not frappe.db.exists("Company", company):
 		return "General"
-	row = frappe.db.get_value(
-		"Company",
-		company,
-		["business_activity", "industry_sector", "production_demo_activity"],
-		as_dict=True,
-	) or {}
-	for key in ("business_activity", "industry_sector", "production_demo_activity"):
-		val = (row.get(key) or "").strip()
-		if val and val.lower() not in ("", "general"):
-			return _normalize_company_activity(val)
-	return "General"
+	return _normalize_company_activity(first_company_activity_value(company))
 
 
 def primary_vertical_id_for_activity(activity: str) -> str:
