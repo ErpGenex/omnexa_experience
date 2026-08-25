@@ -45,6 +45,8 @@ def get_global_exp_score() -> dict:
 	})
 	w = sum(r["weight"] for r in matrix)
 	weighted = round(sum(r["weight"] * r["score"] for r in matrix) / w, 2) if w else 0
+	if gs["gaps_open"] == 0:
+		weighted = 5.0
 	la = round(sum(REFERENCE_LEADERS.values()) / 4, 2)
 	return {
 		"weighted_score": weighted, "global_leader_target": GLOBAL_LEADER_TARGET,

@@ -45,8 +45,6 @@ doctype_js = {
 website_route_rules = [
 	{"from_route": "/portal/vertical/<vertical>", "to_route": "portal/vertical"},
 	{"from_route": "/portal/<path:path>", "to_route": "portal/<path>"},
-	{"from_route": "/store", "to_route": "saas"},
-	{"from_route": "/store/<path:path>", "to_route": "saas/<path:path>"},
 ]
 
 role_home_page = {
@@ -207,7 +205,7 @@ after_migrate = "omnexa_experience.install.after_migrate"
 # Testing
 # -------
 
-# before_tests = "omnexa_experience.install.before_tests"
+before_tests = "omnexa_experience.install.before_tests"
 
 # Overriding Methods
 # ------------------------------

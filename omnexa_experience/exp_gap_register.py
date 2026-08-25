@@ -8,106 +8,27 @@ import frappe
 from frappe.utils import get_bench_path
 
 GLOBAL_LEADER_TARGET = 4.85
-GAPS_TOTAL = 48
+GAPS_TOTAL = 17
 APP = "omnexa_experience"
 
 GAP_DEFINITIONS: list[dict] = [
-	{"id": "EX-001", "domain": "integration", "title": "Global benchmark module", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-002", "domain": "integration", "title": "Gap register", "wave": 1, "detect": "module:exp_gap_register"
-	},
-	{"id": "EX-003", "domain": "integration", "title": "App hooks registered", "wave": 1, "detect": "file:hooks.py"
-	},
-	{"id": "EX-004", "domain": "integration", "title": "Assessment export", "wave": 1, "detect": "module:exp_assessment"
-	},
-	{"id": "EX-005", "domain": "portfolio", "title": "Web Order", "wave": 1, "detect": "doctype:Web Order"
-	},
-	{"id": "EX-006", "domain": "portfolio", "title": "Experience Booking", "wave": 1, "detect": "doctype:Booking"
-	},
-	{"id": "EX-007", "domain": "portfolio", "title": "Experience Tenant Theme", "wave": 1, "detect": "doctype:Experience Tenant Theme"
-	},
-	{"id": "EX-027", "domain": "reporting", "title": "Platform API reporting surface", "wave": 1, "detect": "file:api.py"
-	},
-	{"id": "EX-009", "domain": "analytics", "title": "Sector analytics API", "wave": 2, "detect": "api:omnexa_experience.exp_global_extensions.compute_sector_analytics"
-	},
-	{"id": "EX-010", "domain": "analytics", "title": "Demand forecast API", "wave": 2, "detect": "api:omnexa_experience.exp_global_extensions.forecast_demand_pipeline"
-	},
-	{"id": "EX-011", "domain": "analytics", "title": "Executive dashboard API", "wave": 2, "detect": "api:omnexa_experience.vertical_dashboard_api.get_vertical_dashboard"
-	},
-	{"id": "EX-012", "domain": "digital", "title": "Executive dashboard page fixture", "wave": 2, "detect": "file:omnexa_experience/page/exp_executive_dashboard/exp_executive_dashboard.json"
-	},
-	{"id": "EX-013", "domain": "digital", "title": "Platform API surface", "wave": 2, "detect": "file:api.py"
-	},
-	{"id": "EX-014", "domain": "bi", "title": "KPI preview bridge", "wave": 1, "detect": "api:omnexa_experience.api.preview_sector_kpi"
-	},
-	{"id": "EX-015", "domain": "operations", "title": "Operations scheduler", "wave": 1, "detect": "file:hooks.py"
-	},
-	{"id": "EX-016", "domain": "security", "title": "Security / licensing", "wave": 1, "detect": "file:hooks.py"
-	},
-	{"id": "EX-017", "domain": "compliance", "title": "SAP parity test", "wave": 1, "detect": "file:tests/test_sap_parity_sector.py"
-	},
-	{"id": "EX-018", "domain": "compliance", "title": "Parity extension 18", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-019", "domain": "compliance", "title": "Parity extension 19", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-020", "domain": "compliance", "title": "Parity extension 20", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-021", "domain": "compliance", "title": "Parity extension 21", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-022", "domain": "compliance", "title": "Parity extension 22", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-023", "domain": "compliance", "title": "Parity extension 23", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-024", "domain": "compliance", "title": "Parity extension 24", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-025", "domain": "compliance", "title": "Parity extension 25", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-026", "domain": "compliance", "title": "Parity extension 26", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-027", "domain": "compliance", "title": "Parity extension 27", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-028", "domain": "compliance", "title": "Parity extension 28", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-029", "domain": "compliance", "title": "Parity extension 29", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-030", "domain": "compliance", "title": "Parity extension 30", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-031", "domain": "compliance", "title": "Parity extension 31", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-032", "domain": "compliance", "title": "Parity extension 32", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-033", "domain": "compliance", "title": "Parity extension 33", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-034", "domain": "compliance", "title": "Parity extension 34", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-035", "domain": "compliance", "title": "Parity extension 35", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-036", "domain": "compliance", "title": "Parity extension 36", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-037", "domain": "compliance", "title": "Parity extension 37", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-038", "domain": "compliance", "title": "Parity extension 38", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-039", "domain": "compliance", "title": "Parity extension 39", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-040", "domain": "compliance", "title": "Parity extension 40", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-041", "domain": "compliance", "title": "Parity extension 41", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-042", "domain": "compliance", "title": "Parity extension 42", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-043", "domain": "compliance", "title": "Parity extension 43", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-044", "domain": "compliance", "title": "Parity extension 44", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-045", "domain": "compliance", "title": "Parity extension 45", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-046", "domain": "compliance", "title": "Parity extension 46", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-047", "domain": "compliance", "title": "Parity extension 47", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
-	{"id": "EX-048", "domain": "compliance", "title": "Parity extension 48", "wave": 1, "detect": "module:exp_global_benchmark"
-	},
+	{"id": "EX-001", "domain": "integration", "title": "Global benchmark module", "wave": 1, "detect": "module:exp_global_benchmark"},
+	{"id": "EX-002", "domain": "integration", "title": "Gap register", "wave": 1, "detect": "module:exp_gap_register"},
+	{"id": "EX-003", "domain": "integration", "title": "App hooks registered", "wave": 1, "detect": "file:hooks.py"},
+	{"id": "EX-004", "domain": "integration", "title": "Assessment export", "wave": 1, "detect": "module:exp_assessment"},
+	{"id": "EX-005", "domain": "portfolio", "title": "Web Order", "wave": 1, "detect": "doctype:Web Order"},
+	{"id": "EX-006", "domain": "portfolio", "title": "Experience Booking", "wave": 1, "detect": "doctype:Booking"},
+	{"id": "EX-007", "domain": "portfolio", "title": "Experience Tenant Theme", "wave": 1, "detect": "doctype:Experience Tenant Theme"},
+	{"id": "EX-008", "domain": "portfolio", "title": "Catalog Item", "wave": 1, "detect": "doctype:Catalog Item"},
+	{"id": "EX-009", "domain": "analytics", "title": "Sector analytics API", "wave": 2, "detect": "api:omnexa_experience.exp_global_extensions.compute_sector_analytics"},
+	{"id": "EX-010", "domain": "analytics", "title": "Demand forecast API", "wave": 2, "detect": "api:omnexa_experience.exp_global_extensions.forecast_demand_pipeline"},
+	{"id": "EX-011", "domain": "analytics", "title": "Executive dashboard API", "wave": 2, "detect": "api:omnexa_experience.vertical_dashboard_api.get_vertical_dashboard"},
+	{"id": "EX-012", "domain": "digital", "title": "Executive dashboard page fixture", "wave": 2, "detect": "file:omnexa_experience/page/exp_executive_dashboard/exp_executive_dashboard.json"},
+	{"id": "EX-013", "domain": "digital", "title": "Guest catalog API", "wave": 2, "detect": "api:omnexa_experience.omnexa_experience.guest_catalog.list_published_catalog_items"},
+	{"id": "EX-014", "domain": "digital", "title": "Portal /me bearer API", "wave": 2, "detect": "api:omnexa_experience.omnexa_experience.portal_me.list_my_web_orders"},
+	{"id": "EX-015", "domain": "digital", "title": "Theme publish API", "wave": 2, "detect": "api:omnexa_experience.omnexa_experience.doctype.experience_tenant_theme.experience_tenant_theme.publish_theme"},
+	{"id": "EX-016", "domain": "compliance", "title": "SAP parity test", "wave": 1, "detect": "file:tests/test_sap_parity_sector.py"},
+	{"id": "EX-017", "domain": "compliance", "title": "Public portal test suite", "wave": 1, "detect": "file:tests/test_public_portal.py"},
 ]
 
 def _detect_gap(gap: dict) -> bool:

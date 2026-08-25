@@ -62,13 +62,22 @@ class WebOrder(Document):
 				_("Configure at least one GL Account for company {0} before checkout.").format(self.company),
 				title=_("Accounts"),
 			)
-		si = frappe.new_doc("Sales Invoice")
-		si.company = self.company
-		si.currency = frappe.db.get_value("Company", self.company, "default_currency")
-		si.customer = get_or_create_web_guest_customer(self.company)
-		si.posting_date = frappe.utils.today()
+		items = []
+		for row in self.lines or []:
+			ci_name = row.catalog_item
+			slug = frappe.db.get_value("Catalog Item", ci_name, "slug") or ci_name
+			items.append(
+				{
+					"item_code": slug,
+					"qty": row.qty,
+					"rate": row.rate,
+					"amount": row.amount,
+					"income_account": income_acc,
+				}
+			)
+
 		branch = (self.branch or "").strip()
-		if not branch and si.meta.has_field("branch"):
+		if not branch:
 			try:
 				from omnexa_core.omnexa_core.branch_access import get_default_branch
 
@@ -76,29 +85,30 @@ class WebOrder(Document):
 			except Exception:
 				branch = frappe.db.get_value(
 					"Branch",
-					{"company": self.company, "status": "Active"
-	},
+					{"company": self.company, "status": "Active"},
 					"name",
 					order_by="is_head_office desc",
 				) or ""
-		if branch and si.meta.has_field("branch"):
-			si.branch = branch
-		for row in self.lines or []:
-			ci_name = row.catalog_item
-			slug = frappe.db.get_value("Catalog Item", ci_name, "slug") or ci_name
-			si.append(
-				"items",
-				{
-					"item_code": slug,
-					"qty": row.qty,
-					"rate": row.rate,
-					"amount": row.amount,
-					"income_account": income_acc
-	},
-			)
-		si.insert(ignore_permissions=True)
-		si.submit()
-		self.db_set("sales_invoice", si.name, update_modified=False)
+
+		from omnexa_core.omnexa_core.integration_bridge import create_sales_invoice, require_ok
+
+		result = create_sales_invoice(
+			{
+				"company": self.company,
+				"branch": branch or None,
+				"customer": get_or_create_web_guest_customer(self.company),
+				"posting_date": frappe.utils.today(),
+				"currency": frappe.db.get_value("Company", self.company, "default_currency"),
+				"items": items,
+				"reference_doctype": "Web Order",
+				"reference_name": self.name,
+			},
+			source_app="omnexa_experience",
+			idempotency_key=f"web-order-{self.name}",
+			submit=True,
+		)
+		si_name = require_ok(result, title=_("Order-to-cash"))
+		self.db_set("sales_invoice", si_name, update_modified=False)
 		self.db_set("status", "Invoiced", update_modified=False)
 
 	def _normalize_legacy_status(self):

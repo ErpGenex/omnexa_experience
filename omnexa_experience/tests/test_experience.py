@@ -59,8 +59,13 @@ class TestOmnexaExperience(FrappeTestCase):
 	def setUp(self):
 		super().setUp()
 		ensure_pilot_geo()
-		self.company = create_test_company("OMNX-EXP")
+		suffix = frappe.generate_hash(length=6).upper()
+		self.company = create_test_company(
+			f"EXP{suffix[:8]}", company_name=f"Experience Test {suffix}"
+		)
 		self.branch = self._ensure_branch()
+		frappe.defaults.set_user_default("Company", self.company)
+		frappe.defaults.set_user_default("Branch", self.branch)
 
 	def _ensure_branch(self):
 		existing = frappe.db.get_value(
@@ -76,6 +81,20 @@ class TestOmnexaExperience(FrappeTestCase):
 		doc.status = "Active"
 		doc.insert(ignore_permissions=True)
 		return doc.name
+
+	def _clear_themes(self, company: str | None = None):
+		filters = {"company": company} if company else {}
+		for nm in frappe.get_all("Experience Tenant Theme", filters=filters, pluck="name"):
+			frappe.delete_doc("Experience Tenant Theme", nm, force=True, ignore_permissions=True)
+
+	def _isolated_company(self, prefix: str = "THM") -> str:
+		"""Dedicated company + user defaults for theme/publish tests."""
+		suffix = frappe.generate_hash(length=6).upper()
+		co = create_test_company(f"{prefix}{suffix[:6]}", company_name=f"Theme Test {suffix}")
+		frappe.defaults.set_user_default("Company", co)
+		if self.branch:
+			frappe.defaults.set_user_default("Branch", self.branch)
+		return co
 
 	def _catalog(self, slug="sku-1"):
 		slug = f"{slug}-{frappe.generate_hash(length=6)}"
@@ -696,7 +715,7 @@ class TestOmnexaExperience(FrappeTestCase):
 			t.insert(ignore_permissions=True)
 
 	def test_experience_tenant_theme_rejects_low_primary_contrast(self):
-		company_c = create_test_company("OMNX-EXP-CONT")
+		company_c = self._isolated_company("TC1")
 		t = frappe.new_doc("Experience Tenant Theme")
 		t.company = company_c
 		t.primary_color = "#777777"
@@ -705,7 +724,7 @@ class TestOmnexaExperience(FrappeTestCase):
 			t.insert(ignore_permissions=True)
 
 	def test_experience_tenant_theme_accepts_strong_primary_contrast(self):
-		company_c = create_test_company("OMNX-EXP-CONT2")
+		company_c = self._isolated_company("TC2")
 		t = frappe.new_doc("Experience Tenant Theme")
 		t.company = company_c
 		t.primary_color = "#2563eb"
@@ -714,9 +733,9 @@ class TestOmnexaExperience(FrappeTestCase):
 		self.assertEqual(t.primary_color, "#2563eb")
 
 	def test_experience_tenant_theme_single_active_and_head_inject(self):
-		company_b = create_test_company("OMNX-EXP-THEME")
-		for nm in frappe.get_all("Experience Tenant Theme", pluck="name"):
-			frappe.delete_doc("Experience Tenant Theme", nm, force=True, ignore_permissions=True)
+		company_b = self._isolated_company("THB")
+		self._clear_themes(company_b)
+		self._clear_themes(self.company)
 		a = frappe.new_doc("Experience Tenant Theme")
 		a.company = self.company
 		a.apply_to_public_site = 1
@@ -739,7 +758,7 @@ class TestOmnexaExperience(FrappeTestCase):
 			frappe.delete_doc("Experience Tenant Theme", a.name, force=True, ignore_permissions=True)
 
 	def test_experience_tenant_theme_rejects_bad_asset_url(self):
-		company_c = create_test_company("OMNX-BADURL")
+		company_c = self._isolated_company("BAD")
 		t = frappe.new_doc("Experience Tenant Theme")
 		t.company = company_c
 		t.favicon_url = "javascript:alert(1)"
@@ -747,9 +766,8 @@ class TestOmnexaExperience(FrappeTestCase):
 			t.insert(ignore_permissions=True)
 
 	def test_experience_tenant_theme_favicon_only_inject(self):
-		for nm in frappe.get_all("Experience Tenant Theme", pluck="name"):
-			frappe.delete_doc("Experience Tenant Theme", nm, force=True, ignore_permissions=True)
-		company_c = create_test_company("OMNX-FAVICO")
+		company_c = self._isolated_company("FAV")
+		self._clear_themes(company_c)
 		t = frappe.new_doc("Experience Tenant Theme")
 		t.company = company_c
 		t.apply_to_public_site = 1
@@ -767,9 +785,8 @@ class TestOmnexaExperience(FrappeTestCase):
 			frappe.delete_doc("Experience Tenant Theme", t.name, force=True, ignore_permissions=True)
 
 	def test_experience_tenant_theme_attach_logo_and_favicon_inject(self):
-		for nm in frappe.get_all("Experience Tenant Theme", pluck="name"):
-			frappe.delete_doc("Experience Tenant Theme", nm, force=True, ignore_permissions=True)
-		company_c = create_test_company("OMNX-ATTACH")
+		company_c = self._isolated_company("ATT")
+		self._clear_themes(company_c)
 		t = frappe.new_doc("Experience Tenant Theme")
 		t.company = company_c
 		t.apply_to_public_site = 1
@@ -789,7 +806,7 @@ class TestOmnexaExperience(FrappeTestCase):
 			frappe.delete_doc("Experience Tenant Theme", t.name, force=True, ignore_permissions=True)
 
 	def test_experience_tenant_theme_preview_head(self):
-		company_c = create_test_company("OMNX-PREVIEW")
+		company_c = self._isolated_company("THM")
 		t = frappe.new_doc("Experience Tenant Theme")
 		t.company = company_c
 		t.primary_color = "#112233"
@@ -809,20 +826,22 @@ class TestOmnexaExperience(FrappeTestCase):
 			frappe.delete_doc("Experience Tenant Theme", t.name, force=True, ignore_permissions=True)
 
 	def test_experience_tenant_theme_preview_rejects_wrong_company(self):
-		company_c = create_test_company("OMNX-PREVIEW2")
+		company_c = self._isolated_company("TH2")
 		t = frappe.new_doc("Experience Tenant Theme")
 		t.company = company_c
 		t.primary_color = "#223344"
 		t.primary_contrast = "#ffffff"
 		t.insert(ignore_permissions=True)
+		wrong_company = self._isolated_company("WRG")
 		try:
+			self.assertNotEqual(frappe.db.get_value("Experience Tenant Theme", t.name, "company"), wrong_company)
 			with self.assertRaises(frappe.ValidationError):
-				preview_theme_head(theme=t.name, company=self.company)
+				preview_theme_head(theme=t.name, company=wrong_company)
 		finally:
 			frappe.delete_doc("Experience Tenant Theme", t.name, force=True, ignore_permissions=True)
 
 	def test_experience_tenant_theme_public_preview_token_flow(self):
-		company_c = create_test_company("OMNX-PUBPREV")
+		company_c = self._isolated_company("PVP")
 		t = frappe.new_doc("Experience Tenant Theme")
 		t.company = company_c
 		t.primary_color = "#112233"
@@ -850,7 +869,7 @@ class TestOmnexaExperience(FrappeTestCase):
 			frappe.delete_doc("Experience Tenant Theme", t.name, force=True, ignore_permissions=True)
 
 	def test_theme_publish_and_history(self):
-		company_c = create_test_company("OMNX-PUBHIST")
+		company_c = self._isolated_company("PUB")
 		a = frappe.new_doc("Experience Tenant Theme")
 		a.company = company_c
 		a.primary_color = "#112233"
@@ -869,7 +888,7 @@ class TestOmnexaExperience(FrappeTestCase):
 			frappe.delete_doc("Experience Tenant Theme", a.name, force=True, ignore_permissions=True)
 
 	def test_theme_rollback_to_previous(self):
-		company_c = create_test_company("OMNX-ROLLBACK")
+		company_c = self._isolated_company("RBK")
 		a = frappe.new_doc("Experience Tenant Theme")
 		a.company = company_c
 		a.primary_color = "#112233"
@@ -894,7 +913,7 @@ class TestOmnexaExperience(FrappeTestCase):
 			frappe.delete_doc("Experience Tenant Theme", a.name, force=True, ignore_permissions=True)
 
 	def test_theme_rollback_to_specific_theme(self):
-		company_c = create_test_company("OMNX-ROLLTO")
+		company_c = self._isolated_company("RBT")
 		a = frappe.new_doc("Experience Tenant Theme")
 		a.company = company_c
 		a.primary_color = "#101010"
@@ -919,7 +938,7 @@ class TestOmnexaExperience(FrappeTestCase):
 			frappe.delete_doc("Experience Tenant Theme", a.name, force=True, ignore_permissions=True)
 
 	def test_theme_compare_versions(self):
-		company_c = create_test_company("OMNX-CMP")
+		company_c = self._isolated_company("CMP")
 		a = frappe.new_doc("Experience Tenant Theme")
 		a.company = company_c
 		a.primary_color = "#101010"
@@ -943,7 +962,7 @@ class TestOmnexaExperience(FrappeTestCase):
 			frappe.delete_doc("Experience Tenant Theme", a.name, force=True, ignore_permissions=True)
 
 	def test_desk_theme_payload_uses_erpgenex_theme_0426_defaults(self):
-		company_c = create_test_company("OMNX-DESKTHEME")
+		company_c = self._isolated_company("DSK")
 		t = frappe.new_doc("Experience Tenant Theme")
 		t.company = company_c
 		t.theme_preset = "erpgenex_theme_0426"

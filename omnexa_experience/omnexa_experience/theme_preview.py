@@ -71,8 +71,10 @@ def create_theme_preview_token(theme: str | None = None, company: str | None = N
 
 def before_request_theme_preview():
 	"""Enable theme preview for this request if valid query params are present."""
+	req = getattr(frappe.local, "request", None)
+	path = getattr(req, "path", None) if req else None
 	# Skip /app/ routes - these are desk pages, not public websites
-	if frappe.request.path and frappe.request.path.startswith("/app/"):
+	if path and path.startswith("/app/"):
 		return
 		
 	theme = (frappe.form_dict.get("ox_theme_preview") or "").strip()

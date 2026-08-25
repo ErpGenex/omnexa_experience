@@ -32,6 +32,7 @@ def _ensure_portal_roles():
 		"Portal Doctor",
 		"Portal Supplier",
 		"Portal Loan Client",
+		"Patient Portal User",
 	)
 	for role_name in roles:
 		if frappe.db.exists("Role", role_name):
@@ -98,3 +99,9 @@ def after_migrate():
 		sync_commerce_workspace()
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "omnexa_experience: sync Commerce workspace")
+
+
+def before_tests():
+	from omnexa_core.omnexa_core.test_data import suppress_workflow_action_emails
+
+	suppress_workflow_action_emails()
