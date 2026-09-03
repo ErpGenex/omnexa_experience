@@ -1,0 +1,20 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "disabled": 0,
+ "doctype": "Report",
+ "filters": [],
+ "is_standard": "Yes",
+ "module": "Omnexa Experience",
+ "name": "Catalog Item Register",
+ "prepared_report": 0,
+ "query": "",
+ "ref_doctype": "Catalog Item",
+ "report_name": "Catalog Item Register",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ]
+}

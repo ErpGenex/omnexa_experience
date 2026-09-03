@@ -1,0 +1,20 @@
+{
+ "add_total_row": 0,
+ "columns": [],
+ "disabled": 0,
+ "doctype": "Report",
+ "filters": [],
+ "is_standard": "Yes",
+ "module": "Omnexa Experience",
+ "name": "Bookable Resource Register",
+ "prepared_report": 0,
+ "query": "",
+ "ref_doctype": "Bookable Resource",
+ "report_name": "Bookable Resource Register",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ]
+}

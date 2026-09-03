@@ -1,3 +1,4 @@
+// i18n:managed-catalog — bilingual/regional catalog; UI via ar.csv
 /* global frappe */
 (function () {
 	const LANG = "act_site_lang";
