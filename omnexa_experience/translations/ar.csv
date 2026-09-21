@@ -3,16 +3,16 @@
 16px,16px
 17px,17px
 18px,18px
-A valid company is required.,A صالح الشركة is مطلوب.
-A valid customer_email is required.,A صالح العميل بريد إلكتروني is مطلوب .
+A valid company is required.,A صالح الشركة مطلوب
+A valid customer_email is required.,A صالح عميل البريد الإلكتروني مطلوب
 Accounting,المحاسبة
-Accounts,بند واجهة
+Accounts,حسابات
 Accounts Payable,الذمم الدائنة
 Accounts Receivable,الذمم المدينة
 Actions,إجراءات
 Activity note,النشاط ملاحظة
 Activity Site,النشاط الموقع
-Activity website demo seeded for {0} ({1}),بند واجهة
+Activity website demo seeded for {0} ({1}),Activity website demo seeded for {0} ({1})
 Administrator,المسؤول
 Agriculture,الزراعة
 AI & Intelligence,الذكاء الاصطناعي والتحليلات
@@ -21,119 +21,122 @@ All activities,كل الأنشطة
 All branches,كل الفروع
 ALM,إدارة الأصول والخصوم
 Amount,المبلغ
-Amount (net),بند واجهة
+Amount (net),المبلغ (net)
 Amount total,المبلغ الإجمالي
+API,واجهة API
 Application,تطبيق
 Apply to Desk / ERP,تطبيق إلى المكتب / ERP
-Apply to public website,بند واجهة
+Apply to public website,Apply to public website
+APPROVED,معتمد
 Asset Insurance,تأمين الأصول
 Assigned To,مُسند إلى
 Assigned To Me,المُسند إليّ
-At least one line is required.,بند واجهة
-At least one order line is required.,بند واجهة
-Attach Image preferred for tenant-managed assets (stored under /files).,بند واجهة
-Attach preferred for tenant-managed icon (stored under /files).,بند واجهة
+At least one line is required.,At least one line is required.
+At least one order line is required.,At least one order line is required.
+Attach Image preferred for tenant-managed assets (stored under /files).,Attach Image preferred for tenant-managed assets (stored under /files).
+Attach preferred for tenant-managed icon (stored under /files).,Attach preferred for tenant-managed icon (stored under /files).
 Attachments,المرفقات
 Audit,التدقيق
-Auth,بند واجهة
-Authorization: Bearer token required.,بند واجهة
-auto,بند واجهة
-Availability,بند واجهة
-Avg days to fulfillment (proxy),بند واجهة
-Avg days to invoice (proxy),بند واجهة
-b2b_api,بند واجهة
-Background,بند واجهة
+Auth,Auth
+Authorization: Bearer token required.,Authorization: Bearer token required.
+auto,آلي
+Availability,Availability
+Avg days to fulfillment (proxy),Avg days to fulfillment (proxy)
+Avg days to invoice (proxy),Avg days to invoice (proxy)
+b2b_api,b2b واجهة API
+Background,خلفية
 Balance Sheet,الميزانية العمومية
 Bank Unmatched Statement Lines,بنود كشف بنك غير مطابقة
 Billing & collections,الفوترة والتحصيل
 Bookable Resource,مورد قابل للحجز
-Bookable resource,بند واجهة
+Bookable resource,Bookable resource
 Bookable Resource Register,سجل مورد قابل للحجز
-bookable_resource is required.,بند واجهة
-bookable_service,بند واجهة
+bookable_resource is required.,bookable_resource is required.
+bookable_service,bookable_service
 Booking,حجز
-Booking does not belong to this company.,بند واجهة
-Booking not found.,بند واجهة
+Booking does not belong to this company.,حجز يفعل لا ينتمي إلى هذا الشركة.
+Booking not found.,لم يُعثر على حجز
 Booking Reference,حجز المرجع
 Booking Register,سجل حجز
-Bookings,بند واجهة
+Bookings,حجوزات
 Bookings & registration,الحجوزات والتسجيل
 BOQ,جدول الكميات
-Both themes must belong to the requested company.,يجب أن بند واجهة بند واجهة.
+Both themes must belong to the requested company.,Both themes must belong to the requested company.
 Branch,الفرع
-Branch does not belong to company.,بند واجهة
-Branch must belong to the same company.,يجب أن الفرع ينتمي إلى نفس الشركة.
-Brand assets,بند واجهة
-Branding,بند واجهة
+Branch does not belong to company.,الفرع يفعل لا ينتمي إلى الشركة.
+Branch must belong to the same company.,يجب أن ينتمي الفرع لنفس الشركة.
+Brand assets,العلامة أصول
+Branding,Branding
 Budget & cost control,الميزانية وضبط التكلفة
-Buffer (minutes),بند واجهة
+Buffer (minutes),Buffer (minutes)
 Buy,المشتريات
 CAM & recoveries,المصاريف المشتركة والاستردادات
 CAM Budget,ميزانية المصاريف المشتركة
 Campaign ROI,عائد الحملة
 Cancel,إلغاء
-canceled,بند واجهة
+canceled,أُلغي
 Cancelled,ملغى
-Cannot change status after submit from {0} via this form.,بند واجهة
+Cannot change status after submit from {0} via this form.,Cannot change status after submit from {0} via this form.
 Car Rental,تأجير السيارات
-Car rental,بند واجهة
+Car rental,Car rental
 Card Break,قسم
-Cart,بند واجهة
-Cart cannot be modified.,بند واجهة
-Catalog,بند واجهة
+Cart,Cart
+Cart cannot be modified.,Cart cannot be modified.
+Catalog,الفهرس
 Catalog Item,عنصر الفهرس
-Catalog item,بند واجهة
-Catalog item not found.,بند واجهة
-Catalog Item Register,بند واجهة
-catalog_item is required on each line.,بند واجهة
+Catalog item,الفهرس صنف
+Catalog item not found.,لم يُعثر على الفهرس صنف
+Catalog Item Register,سجل عنصر الفهرس
+catalog_item is required on each line.,فهرس صنف هو مطلوب في كل خط .
 Change Ticket,تذكرة تغيير
-Channel and Fulfillment,بند واجهة
+Channel and Fulfillment,Channel and Fulfillment
 Chart,مخطط
 Chart of Accounts,دليل الحسابات
-CheckedIn,بند واجهة
-Checkout,بند واجهة
-classic,بند واجهة
+CheckedIn,محدد في
+Checkout,الدفع
+classic,classic
 Classification Code,رمز التصنيف
-Client Secret Token Ref,بند واجهة
+Client Secret Token Ref,Client Secret Token Ref
 Closed,مغلق
-Colors (CSS tokens),CSS — بند واجهة
-comfortable,بند واجهة
-Commerce Booking Pipeline,بند واجهة
-Commerce Booking Service Hours,بند واجهة
-Commerce Order Cycle Time,بند واجهة
-Commerce Order-to-Cash Pipeline,بند واجهة
-Commerce Payment Outcomes,بند واجهة
-Commerce Revenue Disaggregation,بند واجهة
-Commerce segment,بند واجهة
-Commerce Web Order Line Mix,بند واجهة
+Colors (CSS tokens),Colors (CSS tokens)
+comfortable,comfortable
+Commerce Booking Pipeline,Commerce Booking Pipeline
+Commerce Booking Service Hours,Commerce Booking Service Hours
+Commerce Order Cycle Time,Commerce Order Cycle Time
+Commerce Order-to-Cash Pipeline,Commerce Order-to-Cash Pipeline
+Commerce Payment Outcomes,Commerce Payment Outcomes
+Commerce Revenue Disaggregation,Commerce Revenue Disaggregation
+Commerce segment,Commerce segment
+Commerce Web Order Line Mix,Commerce Web Order Line Mix
 Commission Accrual,استحقاق العمولات
 Commission Schedule,جدول العمولات
-compact,بند واجهة
+compact,compact
 Company,الشركة
-Company is required,الشركة is مطلوب
-Company is required.,الشركة is مطلوب.
-Company not found.,بند واجهة
+Company Admin,الشركة المسؤول
+Company is required,الشركة مطلوب
+Company is required.,الشركة مطلوب
+Company not found.,لم يُعثر على الشركة
 Completed,مكتمل
-Completed bookings,بند واجهة
+Completed bookings,مكتمل حجوزات
 Compliance checks complete,اكتملت فحوصات الامتثال
 Compliance Exceptions,استثناءات الامتثال
 Compliance Exceptions (IFRS),استثناءات الامتثال (IFRS)
 Compliance Exceptions (Tax),استثناءات الامتثال (ضريبي)
 Compliance Exceptions Dashboard,لوحة استثناءات الامتثال
 Compliance Reports,تقارير الامتثال
-Configuration,بند واجهة
-Configure at least one GL Account for company {0} before checkout.,GL — بند واجهة
+Configuration,إعداد
+Configure at least one GL Account for company {0} before checkout.,Configure at least one GL Account for company {0} before checkout.
 Confirmed,مؤكد
 Construction,المقاولات
 Construction & Engineering,المقاولات والهندسة
 Consumer Finance,التمويل الاستهلاكي
-Contact email,جهة اتصال بريد إلكتروني
-Contact phone,جهة اتصال هاتف
+Contact email,جهة اتصال البريد الإلكتروني
+Contact phone,جهة اتصال الهاتف
 Core ERP,ERP الأساسي
 Cost Center,مركز التكلفة
 Country,الدولة
 Create,إنشاء
-Create at least one branch for this company first.,بند واجهة
+Create at least one branch for this company first.,Create at least one branch for this company first.
 Created,تاريخ الإنشاء
 Credit Engine,محرك الائتمان
 Credit Risk,مخاطر الائتمان
@@ -146,25 +149,25 @@ Custom Documents,المستندات المخصصة
 Customer,العميل
 Customer and Payment,العميل و السداد
 Customer Email,العميل البريد الإلكتروني
-Customer Email is mandatory for active bookings.,بند واجهة
-Customer Email is mandatory once order enters payment/fulfillment lifecycle.,بند واجهة
-customer_email is not valid.,بند واجهة
-Customers portal,بند واجهة
-dark,بند واجهة
+Customer Email is mandatory for active bookings.,Customer Email is mandatory for active bookings.
+Customer Email is mandatory once order enters payment/fulfillment lifecycle.,Customer Email is mandatory once order enters payment/fulfillment lifecycle.
+customer_email is not valid.,عميل البريد الإلكتروني هو لا صالح .
+Customers portal,عملاء بوابة
+dark,dark
 Dashboard,لوحة معلومات
-Default branch,بند واجهة
+Default branch,افتراضي فرع
 Delete,حذف
 Description,الوصف
 Design & quantities (BOQ),التصميم والكميات (جدول الكميات)
 Desk,المكتب
-Desk base font size,بند واجهة
-Desk base font size must be one of {0}.,يجب أن بند واجهة بند واجهة.
-Desk radius style,بند واجهة
-Desk radius style must be one of {0}.,يجب أن بند واجهة بند واجهة.
-Desk theme mode,بند واجهة
-"Desk theme mode must be auto, light, or dark.",يجب أن بند واجهة بند واجهة.
-Desk UI density,UI — بند واجهة
-Desk UI density must be one of {0}.,يجب أن UI — بند واجهة بند واجهة.
+Desk base font size,Desk base font size
+Desk base font size must be one of {0}.,Desk base font size must be one of {0}.
+Desk radius style,Desk radius style
+Desk radius style must be one of {0}.,Desk radius style must be one of {0}.
+Desk theme mode,المكتب سمة وضع
+"Desk theme mode must be auto, light, or dark.","Desk theme mode must be auto, light, or dark."
+Desk UI density,Desk UI density
+Desk UI density must be one of {0}.,Desk UI density must be one of {0}.
 Desk User,المكتب مستخدم
 Details,التفاصيل
 Development Budget,ميزانية التطوير
@@ -172,33 +175,34 @@ Development Project,مشروع تطوير
 Development Project Register,سجل مشاريع التطوير
 Development project register,سجل مشاريع التطوير
 Doctor,الطبيب
-Doctors / practitioners portal,أطباء / بند واجهة
+Doctors / practitioners portal,Doctors / practitioners portal
 Documents & Integration,المستندات والتكامل
+DRAFT,مسودة
 Draft,مسودة
 Duplicate,نسخ
-Duplicate Idempotency Key for this company.,بند واجهة
+Duplicate Idempotency Key for this company.,Duplicate Idempotency Key for this company.
 E-Invoice,الفاتورة الإلكترونية
-Each line must be an object.,يجب أن بند واجهة بند واجهة.
+Each line must be an object.,Each line must be an object.
 Edit,تعديل
 Education,التعليم
-Enable public portal,بند واجهة
+Enable public portal,تفعيل عام بوابة
 End,النهاية
-End must be after start.,يجب أن النهاية بند واجهة.
-end must be after start.,يجب أن النهاية بند واجهة.
+End must be after start.,يجب أن النهاية يكون بعد بدء.
+end must be after start.,يجب أن النهاية يكون بعد بدء.
 Engineering Consulting,الاستشارات الهندسية
-Engineering consulting,بند واجهة
+Engineering consulting,هندسة استشارات
 Erpgenex Property Mgmt,إدارة العقارات
 Erpgenex Realestate Dev,التطوير العقاري
 Erpgenex Realestate Sales,التسويق العقاري
 ERPGENEX — Core ERP,ERPGENEX — ERP الأساسي
 ERPGENEX — Dashboard,ERPGENEX — لوحة المعلومات
-erpgenex_theme_0426,بند واجهة
+erpgenex_theme_0426,erpgenex_theme_0426
 Escalation Rule,قاعدة تصعيد الإيجار
-ETA / EGS Item Code,ETA / بند واجهة
+ETA / EGS Item Code,ETA / EGS Item Code
 Event,حدث
 Executive Dashboard,لوحة المدير التنفيذية
-Expected fulfillment date,بند واجهة
-Experience,بند واجهة
+Expected fulfillment date,Expected fulfillment date
+Experience,خبرة
 Experience Portal Hub,مركز بوابة التجربة
 Experience Portal Hub Register,سجل مركز بوابة التجربة
 Experience Tenant Theme,سمة المستأجر
@@ -206,18 +210,19 @@ Experience Tenant Theme Register,سجل سمة المستأجر
 Explore this workspace,استكشف مساحة العمل
 External Portal Link,رابط بوابة خارجية
 External Portal Link Register,سجل رابط بوابة خارجية
-External Portal Links,بند واجهة
-External Reference,بند واجهة
-External URL,URL — بند واجهة
+External Portal Links,خارجي بوابة روابط
+External Reference,خارجي المرجع
+External URL,خارجي URL
 Factoring,التخصيم
 failed,فشل
-"Fallback: http(s) icon URL; injected as <link rel=""icon"">. Same safety rules as logo.",URL — بند واجهة
-Fallback: http(s) image URL; exposed as CSS --ox-logo-url and og:image. Max 2048 chars; no quotes or angle brackets.,URL CSS — بند واجهة
-Favicon,بند واجهة
-Favicon URL,URL — بند واجهة
+"Fallback: http(s) icon URL; injected as <link rel=""icon"">. Same safety rules as logo.","Fallback: http(s) icon URL; injected as <link rel=""icon"">. Same safety rules as logo."
+Fallback: http(s) image URL; exposed as CSS --ox-logo-url and og:image. Max 2048 chars; no quotes or angle brackets.,Fallback: http(s) image URL; exposed as CSS --ox-logo-url and og:image. Max 2048 chars; no quotes or angle brackets.
+Favicon,Favicon
+Favicon URL,Favicon URL
 Field PWA,تطبيق الميدان
 Filters,المرشحات
-Finance / banks / loans,بند واجهة / بند واجهة / بند واجهة
+Filters Applied,الفلاتر المطبقة
+Finance / banks / loans,Finance / banks / loans
 Finance Control Exceptions,استثناءات الضوابط المالية
 Finance Control Violations,مخالفات الضوابط المالية
 Finance Controls,الضوابط المالية
@@ -225,64 +230,69 @@ Finance Engine,محرك التمويل
 Finance Group,المجموعة المالية
 Finance SoD Blocks,حظر فصل المهام (SoD)
 Finance Workcenter,مركز عمل المالية
-Financial Services,بند واجهة
+Financial Services,مالي الخدمات
 Fixed Assets,الأصول الثابتة
-Follow company business activity,بند واجهة
-Font stack (sans),بند واجهة
-"Font stack may only contain letters, digits, commas, spaces, hyphens, and quotes (max 200).",بند واجهة
-Foreground,بند واجهة
+Follow company business activity,Follow company business activity
+Font stack (sans),Font stack (sans)
+"Font stack may only contain letters, digits, commas, spaces, hyphens, and quotes (max 200).","Font stack may only contain letters, digits, commas, spaces, hyphens, and quotes (max 200)."
+Foreground,مقدمة
 Form,نموذج
-From Date and To Date are required.,بند واجهة
-Fulfilled,بند واجهة
+From Date and To Date are required.,تاريخ من التاريخ و إلى مطلوبة
+Fulfilled,Fulfilled
 Further,المزيد
-Gateway,بند واجهة
+Future link to omnexa_trading Item — text stub until Item exists,Future link to omnexa_trading Item — text stub until Item exists
+Gateway,بوابة
 General,عام
 General Ledger,دفتر الأستاذ العام
+Generated at,أُنشئ في
+Generated by,أُنشئ بواسطة
 GL Account,حساب GL
 Global Defaults,الإعدادات العامة
-global_midnight_blue,بند واجهة
-global_minimal_light,بند واجهة
+global_midnight_blue,global_midnight_blue
+global_minimal_light,global_minimal_light
 Governance,الحوكمة
 Governance Overview,نظرة عامة على الحوكمة
-Grand Total,بند واجهة
-Grand total,بند واجهة
-Grand total (header),بند واجهة
-Grand Total must be greater than zero.,يجب أن بند واجهة بند واجهة.
+Grand Total,الكلي الإجمالي
+Grand total,الكلي الإجمالي
+Grand total (header),الكلي الإجمالي (رأس)
+Grand Total must be greater than zero.,Grand Total must be greater than zero.
 Guest,زائر
+Guest hold TTL end; null for non-hold bookings. Expired holds are auto-cancelled before overlap checks.,Guest hold TTL end; null for non-hold bookings. Expired holds are auto-cancelled before overlap checks.
 Handover & defects (snagging),التسليم والعيوب
 Handover Package,حزمة التسليم
 Healthcare,الرعاية الصحية
-Healthcare / clinics,الرعاية الصحية / بند واجهة
+Healthcare / clinics,Healthcare / clinics
 Help,مساعدة
-Hero image,بند واجهة
-Hold,بند واجهة
-Hold expired. Create a new hold.,بند واجهة
-Hold Expires At,بند واجهة
-Hold Expires At is mandatory while booking is on hold.,بند واجهة
-hold_ttl_minutes must be between 1 and 120.,يجب أن بند واجهة بند واجهة.
+Hero background on the public activity website. Leave empty for a professional default image.,Hero background on the public activity website. Leave empty for a professional default image.
+Hero image,Hero image
+Hold,Hold
+Hold expired. Create a new hold.,Hold expired. Create a new hold.
+Hold Expires At,Hold Expires At
+Hold Expires At is mandatory while booking is on hold.,Hold Expires At is mandatory while booking is on hold.
+hold_ttl_minutes must be between 1 and 120.,hold_ttl_minutes must be between 1 and 120.
 Home,الرئيسية
-Hotel Assets (إدارة أصول الفنادق),بند واجهة
+Hotel Assets (إدارة أصول الفنادق),Hotel Assets (إدارة أصول الفنادق)
 HR,الموارد البشرية
-Icon,بند واجهة
-Idempotency,بند واجهة
-Idempotency Key,بند واجهة
-idempotency_key does not match this cart.,بند واجهة
-idempotency_key is required.,بند واجهة
+Icon,أيقونة
+Idempotency,Idempotency
+Idempotency Key,Idempotency Key
+idempotency_key does not match this cart.,idempotency_key does not match this cart.
+idempotency_key is required.,idempotency_key is required.
 IFRS 16 Liability,التزام الإيجار IFRS 16
 In Progress,قيد التنفيذ
 Industry Solutions,حلول القطاعات
 Insights,رؤى وتحليلات
-Install and migrate omnexa_experience first.,بند واجهة
-Install and migrate omnexa_healthcare for Healthcare activity demo.,بند واجهة
-Intents,بند واجهة
-Internal Item Code,بند واجهة
-Invalid booking status transition: {0} → {1}.,بند واجهة
-Invalid lines JSON.,JSON — بند واجهة
-Invalid or expired theme preview token.,بند واجهة
-Invalid payment intent status transition: {0} → {1}.,بند واجهة
-Invalid payment status received from webhook.,بند واجهة
-Invalid portal token.,بند واجهة
-Invalid status transition: {0} → {1}.,بند واجهة
+Install and migrate omnexa_experience first.,Install and migrate omnexa_experience first.
+Install and migrate omnexa_healthcare for Healthcare activity demo.,Install and migrate omnexa_healthcare for Healthcare activity demo.
+Intents,Intents
+Internal Item Code,رمز داخلي الصنف
+Invalid booking status transition: {0} → {1}.,Invalid booking status transition: {0} → {1}.
+Invalid lines JSON.,البنود JSON . غير صالح
+Invalid or expired theme preview token.,أو منتهي سمة معاينة رمز . غير صالح
+Invalid payment intent status transition: {0} → {1}.,Invalid payment intent status transition: {0} → {1}.
+Invalid payment status received from webhook.,Invalid payment status received from webhook.
+Invalid portal token.,بوابة رمز. غير صالح
+Invalid status transition: {0} → {1}.,Invalid status transition: {0} → {1}.
 Inventory & development context,المخزون وسياق التطوير
 Inventory KPI Dashboard,لوحة مؤشرات المخزون
 Inventory KPIs,مؤشرات المخزون
@@ -291,11 +301,11 @@ Inventory Reorder Needed,أصناف تحتاج إعادة طلب
 Inventory Stock Items,أصناف المخزون
 Invoiced,مُفوتر
 Invoiced lines,مُفوتر البنود
-Is Active,Is نشط
+Is Active,هو نشط
 Item,الصنف
-Item does not belong to this store.,بند واجهة
-Item is not available: {0},بند واجهة
-Item Type,الصنف النوع
+Item does not belong to this store.,الصنف يفعل لا ينتمي إلى هذا متجر.
+Item is not available: {0},الصنف هو لا متاح: {0}
+Item Type,نوع الصنف
 Journal Entry,قيد يومية
 Land & project charter,الأرض وميثاق المشروع
 Land Parcel,قطعة أرض
@@ -304,36 +314,36 @@ Last Month,الشهر الماضي
 Last Week,الأسبوع الماضي
 Lead acquisition & qualification,اكتساب العملاء وتأهيلهم
 Leasing & occupancy (IFRS 16 / IPSAS rent),التأجير والإشغال (IFRS 16 / IPSAS)
-Leasing / equipment finance,بند واجهة / بند واجهة
+Leasing / equipment finance,Leasing / equipment finance
 Leasing Finance,التمويل التأجيري
 Leasing Mandate,تفويض تأجير
-light,بند واجهة
-Line net,بند واجهة
-Line net + tax,بند واجهة
+light,light
+Line net,Line net
+Line net + tax,Line net + tax
 Line Note,ملاحظة البند
-Line Reference,بند واجهة
-Line tax,بند واجهة
+Line Reference,خط المرجع
+Line tax,خط ضريبة
 Lines,البنود
-Lines and Totals,بند واجهة
-lines must be a JSON array.,يجب أن البنود JSON — بند واجهة.
+Lines and Totals,Lines and Totals
+lines must be a JSON array.,lines must be a JSON array.
 List,قائمة
-Loan,بند واجهة
-Loan clients portal,بند واجهة
+Loan,قرض
+Loan clients portal,قرض عملاء بوابة
 Login,تسجيل الدخول
 Login required.,تسجيل الدخول مطلوب.
-Logo,بند واجهة
-Logo URL,URL — بند واجهة
+Logo,Logo
+Logo URL,Logo URL
 Logout,تسجيل الخروج
 Maintenance — service requests,الصيانة — طلبات الخدمة
 Management Agreement,اتفاقية إدارة
 Manufacturing,التصنيع
-Maps to --ox-bg.,بند واجهة
-Maps to --ox-fg.,بند واجهة
-"Maps to --ox-font-sans. Safe subset only (letters, numbers, commas, spaces, hyphens, quotes). Max 200 chars.",بند واجهة
-Maps to --ox-primary-contrast.,بند واجهة
-Maps to --ox-primary. Format #RRGGBB.,بند واجهة
-Maps to --ox-surface.,بند واجهة
-marketplace,بند واجهة
+Maps to --ox-bg.,Maps to --ox-bg.
+Maps to --ox-fg.,Maps to --ox-fg.
+"Maps to --ox-font-sans. Safe subset only (letters, numbers, commas, spaces, hyphens, quotes). Max 200 chars.","Maps to --ox-font-sans. Safe subset only (letters, numbers, commas, spaces, hyphens, quotes). Max 200 chars."
+Maps to --ox-primary-contrast.,Maps to --ox-primary-contrast.
+Maps to --ox-primary. Format #RRGGBB.,Maps to --ox-primary. Format #RRGGBB.
+Maps to --ox-surface.,Maps to --ox-surface.
+marketplace,سوق
 Menu,القائمة
 Modified,تاريخ التعديل
 Modified By,عُدّل بواسطة
@@ -341,33 +351,34 @@ More,المزيد
 Mortgage Finance,التمويل العقاري
 My work,عملي
 Name,الاسم
-Naming Series,بند واجهة
+Naming Series,Naming Series
 New,جديد
-No previous published theme available for rollback.,بند واجهة
+No previous published theme available for rollback.,No previous published theme available for rollback.
 None,لا شيء
-Not permitted,بند واجهة
+Not permitted,Not permitted
 Notifications,الإشعارات
 Number Card,بطاقة رقمية
 Occupancy,الإشغال
-offline_web,بند واجهة
+offline_web,offline_web
 Omnexa Accounting Settings,إعدادات محاسبة Omnexa
 Omnexa Marketplace Settings,إعدادات سوق Omnexa
 Omnexa Purchase Settings,إعدادات مشتريات Omnexa
 Omnexa Sales Settings,إعدادات مبيعات Omnexa
 Omnexa Settings,إعدادات Omnexa
 Omnexa Stock Settings,إعدادات مخزون Omnexa
-Only Administrator can seed activity website demos.,بند واجهة
-Only draft carts can be checked out.,بند واجهة
-Only draft holds can be confirmed.,بند واجهة
+Only Administrator can seed activity website demos.,Only Administrator can seed activity website demos.
+Only draft carts can be checked out.,Only draft carts can be checked out.
+Only draft holds can be confirmed.,Only draft holds can be confirmed.
 Open,مفتوح
-Open in New Tab,بند واجهة
+Open in New Tab,فتح في جديد تبويب
 Open report Compliance Exceptions Dashboard,فتح تقرير لوحة استثناءات الامتثال
 Operating Scenarios,سيناريوهات التشغيل
 Operational Risk,المخاطر التشغيلية
 Order,أمر
 Order channel,أمر قناة
-Order does not belong to this store.,بند واجهة
-Order-to-cash,أمر - إلى - نقدي
+Order does not belong to this store.,أمر يفعل لا ينتمي إلى هذا متجر.
+Order-to-cash,أمر إلى نقد
+Order-to-cash lifecycle for digital commerce. Status reflects performance obligation progress; revenue recognition is anchored to Sales Invoice on submit (IFRS 15 / ASC 606 exposure).,Order-to-cash lifecycle for digital commerce. Status reflects performance obligation progress; revenue recognition is anchored to Sales Invoice on submit (IFRS 15 / ASC 606 exposure).
 Orders,الطلبات
 Other,أخرى
 Overdue,متأخر
@@ -375,23 +386,26 @@ Overview,نظرة عامة
 Owner,المالك
 Owner reporting & trust accounting,تقارير الملاك والحسابات الائتمانية
 Owner Statement,كشف حساب المالك
+Page,صفحة
 Patient,المريض
-Patients portal,بند واجهة
-Payload must be a JSON object.,يجب أن بند واجهة JSON — بند واجهة.
-Payload must include a valid company for new themes.,يجب أن بند واجهة بند واجهة.
-Payload required.,بند واجهة
+Patients portal,مرضى بوابة
+Payload must be a JSON object.,Payload must be a JSON object.
+Payload must include a valid company for new themes.,Payload must include a valid company for new themes.
+Payload required.,Payload required.
 Payment,السداد
 Payment Entry,سند قبض/صرف
 Payment Intent,نية الدفع
-Payment Intent amount must be greater than zero.,يجب أن السداد النية المبلغ بند واجهة.
-Payment Intent is mandatory before confirming/checking-in/completing booking.,بند واجهة
+Payment Intent amount must be greater than zero.,Payment Intent amount must be greater than zero.
+Payment Intent is mandatory before confirming/checking-in/completing booking.,Payment Intent is mandatory before confirming/checking-in/completing booking.
 Payment Intent Register,سجل نية الدفع
 Payment Plan Item,بند خطة السداد
 Payment Reference,السداد المرجع
-Payment Reference is mandatory for processing/succeeded/refunded states.,بند واجهة
-payment_intent is required.,السداد النية is مطلوب .
+Payment Reference is mandatory for processing/succeeded/refunded states.,Payment Reference is mandatory for processing/succeeded/refunded states.
+payment_intent is required.,الدفع نية مطلوب
+PENDING,قيد الانتظار
 Pending,قيد الانتظار
-Pending Payment,قيد الانتظار الدفع
+Pending Payment,قيد الانتظار السداد
+PENDING_APPROVAL,قيد الموافقة
 Permit Milestone,معلم التصريح
 Platform & Administration,المنصة والإدارة
 PMC Lease Liability Schedule,جدول التزام الإيجار IFRS 16
@@ -407,46 +421,47 @@ PMC Rent Aging,أعمار الإيجارات
 PMC Rent Billing Register,سجل فوترة الإيجار
 PMC Rent Roll,سجل الإيجارات
 PMC Rental Contract Register,سجل عقود الإيجار
-Portal is disabled for this company.,بوابة is معطّل لـ هذا الشركة .
-Portal name (Arabic),بند واجهة
-Portal name (English),بند واجهة
-Portal not found or disabled.,بند واجهة
+Portal is disabled for this company.,بوابة هو معطّل لـ هذا الشركة.
+Portal name (Arabic),Portal name (Arabic)
+Portal name (English),Portal name (English)
+Portal not found or disabled.,بوابة لا وُجد أو معطّل.
 Portal Title,بوابة العنوان
-Portal Type,بوابة النوع
+Portal Type,نوع بوابة
 Portfolio & asset registry,المحفظة وسجل الأصول
 pos,نقطة البيع
 Posting,ترحيل
 Primary,أساسي
-Primary and Primary contrast must reach at least {0}:1 contrast (WCAG non-text baseline). Current: {1:.2f}:1.,يجب أن بند واجهة بند واجهة.
-Primary color,بند واجهة
-Primary contrast,بند واجهة
+Primary and Primary contrast must reach at least {0}:1 contrast (WCAG non-text baseline). Current: {1:.2f}:1.,Primary and Primary contrast must reach at least {0}:1 contrast (WCAG non-text baseline). Current: {1:.2f}:1.
+Primary color,أساسي لون
+Primary contrast,Primary contrast
 Priority,الأولوية
-processing,قيد المعالجة
-product,بند واجهة
-Professional services,بند واجهة
+processing,معالجة
+product,منتج
+Professional services,احترافي خدمات
 Profile,الملف الشخصي
 Profit and Loss,الأرباح والخسائر
 Project EV,القيمة المكتسبة للمشروع
 Projects & Services,المشاريع والخدمات
 Projects PM,إدارة المشاريع
 Property,عقار
-Property / real estate,عقار / بند واجهة
+Property / real estate,Property / real estate
 Property Management,إدارة العقارات
 Property Sales Booking Register,سجل حجوزات البيع
 Property Sales Lead,عميل مبيعات عقارية
-Public website scope,بند واجهة
-Publish metadata,بند واجهة
-Publish Note,بند واجهة
-Published,بند واجهة
-Published At,بند واجهة
-Published By,بند واجهة
+Public URL: /portal?site=your-slug,Public URL: /portal?site=your-slug
+Public website scope,Public website scope
+Publish metadata,Publish metadata
+Publish Note,Publish Note
+Published,Published
+Published At,Published At
+Published By,Published By
 Purchase Invoice,فاتورة شراء
 Purchase Register,سجل المشتريات
 Qty,الكمية
-Qty sold,بند واجهة
-Quantity must be positive.,يجب أن الكمية بند واجهة.
+Qty sold,Qty sold
+Quantity must be positive.,Quantity must be positive.
 Rate,السعر
-Rate cannot be negative.,بند واجهة
+Rate cannot be negative.,Rate cannot be negative.
 RE BOQ,جدول كميات التطوير
 RE Development,التطوير العقاري
 RE Handover Package,حزمة التسليم
@@ -460,7 +475,8 @@ RE Unit Inventory Overview,نظرة عامة على مخزون الوحدات
 Real Estate,العقارات
 References,المراجع
 Refresh,تحديث
-refunded,بند واجهة
+refunded,مُسترد
+REJECTED,مرفوض
 Reload,إعادة تحميل
 Rent Aging,أعمار الإيجارات
 Rent billing register,سجل فوترة الإيجار
@@ -470,21 +486,22 @@ Rental Contract,عقد إيجار
 Rental contract register,سجل عقود الإيجار
 Report,تقرير
 Reporting Tag,وسم التقرير
-requires_confirmation,بند واجهة
-requires_payment_method,بند واجهة
+requires_confirmation,requires_confirmation
+requires_payment_method,يتطلب الدفع طريقة
 Reservation register,سجل الحجوزات
 Reservations & unit holds,الحجوزات وحجز الوحدات
-Resource belongs to a different company.,بند واجهة
-Resource does not belong to this company.,بند واجهة
-Resource Name,بند واجهة
-Resource Owner,بند واجهة
+Resource belongs to a different company.,Resource belongs to a different company.
+Resource booking lifecycle with explicit states for operations and customer journey (service delivery / SLA).,Resource booking lifecycle with explicit states for operations and customer journey (service delivery / SLA).
+Resource does not belong to this company.,مورد يفعل لا ينتمي إلى هذا الشركة.
+Resource Name,اسم مورد
+Resource Owner,مورد المالك
 Restaurant,المطاعم
 Restaurant / F&B,المطاعم / F&B
 "Return here for shortcuts, charts, and lists for **Audit & Compliance**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **التدقيق والامتثال**.
 "Return here for shortcuts, charts, and lists for **Core ERP**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **ERP الأساسي**.
 Role,الدور
-rounded,بند واجهة
-Row {0}: Catalog Item must belong to the same company.,يجب أن بند واجهة ينتمي إلى نفس الشركة.
+rounded,rounded
+Row {0}: Catalog Item must belong to the same company.,يجب أن ينتمي صف {0}: الفهرس الصنف لنفس الشركة.
 Sales Booking,حجز بيع
 Sales booking register,سجل حجوزات البيع
 Sales Commission Accrual,استحقاق عمولات المبيعات
@@ -494,106 +511,113 @@ Sales Lead,عميل محتمل
 Sales Portal,بوابة المبيعات
 Sales Register,سجل المبيعات
 Save,حفظ
-Schedule,الجدول
-Scheduling,بند واجهة
+Schedule,جدولة
+Scheduling,Scheduling
 Search or type a command,ابحث أو اكتب أمرًا
 Search or type a command ({0}),ابحث أو اكتب أمرًا ({0})
-Selected theme has never been published.,بند واجهة
+Selected theme has never been published.,Selected theme has never been published.
 Sell,المبيعات
-service,بند واجهة
-Service hours (total),بند واجهة
-Service minutes (avg),بند واجهة
-Service minutes (total),بند واجهة
+service,خدمة
+Service hours (total),خدمة ساعات (الإجمالي)
+Service minutes (avg),Service minutes (avg)
+Service minutes (total),خدمة دقائق (الإجمالي)
 Services,الخدمات
-Set omnexa_experience_portal_api_token in site_config to enable portal /me APIs.,بند واجهة
+Set omnexa_experience_portal_api_token in site_config to enable portal /me APIs.,Set omnexa_experience_portal_api_token in site_config to enable portal /me APIs.
 Settings,الإعدادات
 Shortcut,اختصار
-Site slug,بند واجهة
-Site slug or company is required.,بند واجهة
-Slot Duration (minutes),بند واجهة
-Slot overlaps with booking {0},بند واجهة
-Slug,بند واجهة
-slug is required.,بند واجهة
-Slug must be unique per company.,يجب أن بند واجهة بند واجهة.
+Site slug,Site slug
+Site slug or company is required.,Site slug or company is required.
+Slot Duration (minutes),Slot Duration (minutes)
+Slot overlaps with booking {0},Slot overlaps with booking {0}
+Slug,Slug
+slug is required.,slug is required.
+Slug must be unique per company.,Slug must be unique per company.
 SME Microfinance,التمويل متناهي الصغر
 SME Retail Finance,تمويل المنشآت والتجزئة
-soft,بند واجهة
-spacious,بند واجهة
+soft,soft
+spacious,spacious
 Start,بدء
-start and end datetimes are required.,بند واجهة
+start and end datetimes are required.,start and end datetimes are required.
 Status,الحالة
-status must be Draft or Confirmed.,يجب أن الحالة be مسودة أو مؤكد.
+status must be Draft or Confirmed.,يجب أن الحالة يكون مسودة أو مؤكد.
 Statutory Audit,المراجعة القانونية
 Stock,المخزون
 Store,مخزن
-Sub-portals (roles),بند واجهة
+Sub-portals (roles),Sub-portals (roles)
 Subcontract,مقاول باطن
 Submit,إرسال
-Submit only allowed from Draft or Pending Payment (current: {0}).,بند واجهة
-succeeded,بند واجهة
+Submit only allowed from Draft or Pending Payment (current: {0}).,Submit only allowed from Draft or Pending Payment (current: {0}).
+succeeded,succeeded
 Supplier,المورد
-Suppliers portal,بند واجهة
+Suppliers portal,موردون بوابة
 Supporting Attachment,مرفق داعم
 Surface,السطح
 System Manager,مدير النظام
-Tagline (Arabic),بند واجهة
-Tagline (English),بند واجهة
+Tagline (Arabic),Tagline (Arabic)
+Tagline (English),Tagline (English)
 Task List,قائمة المهام
-Tax,بند واجهة
-Tax Amount,بند واجهة
-Theme,بند واجهة
-Theme does not belong to this company.,بند واجهة
-Theme not found.,بند واجهة
-Theme preset,بند واجهة
-Theme preview token required.,بند واجهة
-Themes must belong to the same company.,يجب أن بند واجهة ينتمي إلى نفس الشركة.
-This cart is already linked to another customer email.,بند واجهة
+Tax,ضريبة
+Tax Amount,ضريبة المبلغ
+Tenant (Customer),المستأجر (العميل)
+Theme,سمة
+Theme does not belong to this company.,سمة يفعل لا ينتمي إلى هذا الشركة.
+Theme not found.,لم يُعثر على سمة
+Theme preset,Theme preset
+Theme preview token required.,سمة معاينة رمز مطلوب.
+Themes must belong to the same company.,Themes must belong to the same company.
+This cart is already linked to another customer email.,This cart is already linked to another customer email.
 This Month,هذا الشهر
-This order cannot be submitted.,بند واجهة
+This order cannot be submitted.,هذا أمر لا يمكن يكون مُرسل.
 This Week,هذا الأسبوع
 Timezone,المنطقة الزمنية
 Title (AR),العنوان (AR)
 Title (EN),العنوان (EN)
 Today,اليوم
 ToDo,مهمة
-Too many lines.,بند واجهة
+Too many lines.,أيضًا كثير البنود .
+Total,الإجمالي
 Tourism,السياحة
-Tourism / hospitality,السياحة / بند واجهة
+Tourism / hospitality,Tourism / hospitality
 Trading,التجارة
 Trading & Manufacturing,التجارة والتصنيع
-Trading / commerce,التجارة / بند واجهة
+Trading / commerce,Trading / commerce
 Trial Balance,ميزان المراجعة
-Type and Mapping,بند واجهة
-Typography,بند واجهة
+Type and Mapping,Type and Mapping
+Typography,Typography
 Unit,وحدة
 Unit Inventory,مخزون الوحدات
 Unit inventory & sales readiness,مخزون الوحدات وجاهزية البيع
 Unit inventory overview,نظرة عامة على مخزون الوحدات
 Unit Reservation,حجز وحدة
 Unit Reservation Register,سجل حجز الوحدات
-Unknown business activity.,بند واجهة
-Unknown catalog item: {0},بند واجهة
-Unknown sub-portal.,بند واجهة
+Unknown business activity.,غير معروف أعمال نشاط .
+Unknown catalog item: {0},غير معروف فهرس صنف : { 0 }
+Unknown sub-portal.,Unknown sub-portal.
 Update,تحديث
-Validation,بند واجهة
+Validation,التحقق
 Vehicle Finance,تمويل المركبات
+Verify,تحقق
+Vertical slice for analytics (aligns with Company industry / operating model).,Vertical slice for analytics (aligns with Company industry / operating model).
+Vertical slice for catalog / storefront analytics.,Vertical slice for catalog / storefront analytics.
 Warehouse,المستودع
 Web Order,طلب ويب
 Web Order Line,بند طلب ويب
-Web Order must belong to the same company.,يجب أن طلب ويب ينتمي إلى نفس الشركة.
-Web Order not found.,بند واجهة
+Web Order must belong to the same company.,يجب أن ينتمي طلب ويب لنفس الشركة.
+Web Order not found.,لم يُعثر على طلب ويب
 Web Order Register,سجل طلب ويب
-"When enabled, this row becomes the active Desk / ERP theme for users of the same company.",بند واجهة / ERP — بند واجهة
-"When enabled, this row becomes the only active public-web token override for the site (others are cleared).",بند واجهة
-Workflow,بند واجهة
+Website Manager,Website Manager
+"When enabled, the public site shows only the vertical matching Company → Business Activity.","When enabled, the public site shows only the vertical matching Company → Business Activity."
+"When enabled, this row becomes the active Desk / ERP theme for users of the same company.","When enabled, this row becomes the active Desk / ERP theme for users of the same company."
+"When enabled, this row becomes the only active public-web token override for the site (others are cleared).","When enabled, this row becomes the only active public-web token override for the site (others are cleared)."
+Workflow,سير عمل
 Workspace,مساحة العمل
 Workspaces,مساحات العمل
 Yesterday,أمس
 You are ready to work in Core ERP.,أنت جاهز للعمل في ERP الأساسي.
-{0} must be a #RRGGBB hex color.,يجب أن {0} بند واجهة.
-{0} must be a valid http(s) URL or /files path.,يجب أن {0} URL — بند واجهة.
-{0} must be at most {1} characters.,يجب أن {0} بند واجهة.
-"{0} must not contain quotes, backslashes, angle brackets, or newlines.",يجب أن {0} بند واجهة.
+{0} must be a #RRGGBB hex color.,{0} must be a #RRGGBB hex color.
+{0} must be a valid http(s) URL or /files path.,{0} must be a valid http(s) URL or /files path.
+{0} must be at most {1} characters.,{0} must be at most {1} characters.
+"{0} must not contain quotes, backslashes, angle brackets, or newlines.","{0} must not contain quotes, backslashes, angle brackets, or newlines."
 ✅ Handover,✅ التسليم
 🎯 CRM,🎯 إدارة العملاء
 🏗️ Projects,🏗️ المشاريع

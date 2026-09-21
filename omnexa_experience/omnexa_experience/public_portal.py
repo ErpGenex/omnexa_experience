@@ -249,6 +249,180 @@ def get_sub_portal_home(
 	)
 
 
+_WEBSITE_VERTICAL_MAP = {
+	"hospital": "healthcare",
+	"healthcare": "healthcare",
+	"healthcare-booking": "healthcare",
+	"tourism": "tourism",
+	"stay": "tourism",
+	"trading": "trading",
+	"agriculture": "agriculture",
+	"farm": "agriculture",
+	"restaurant": "restaurant",
+	"menu": "restaurant",
+	"car-rental": "car_rental",
+	"nursery": "education",
+	"education": "education",
+	"campus": "education",
+	"construction": "construction",
+	"build": "construction",
+	"manufacturing": "manufacturing",
+	"factory": "manufacturing",
+	"engineering": "engineering",
+	"engineering-site": "engineering",
+	"realestate": "property",
+	"property": "property",
+	"maintenance": "services",
+	"services-site": "services",
+	"finance-site": "finance",
+	"portal": "",
+}
+
+
+@frappe.whitelist()
+def get_website_portal_dashboard(
+	vertical: str | None = None,
+	sub_portal: str | None = None,
+	site: str | None = None,
+	company: str | None = None,
+	branch: str | None = None,
+) -> dict:
+	"""Unified live payload for Next.js customer control panels on public sites."""
+	user = frappe.session.user
+	if not user or user == "Guest":
+		frappe.throw(_("Login required."), frappe.AuthenticationError)
+
+	slug = (vertical or "").strip().lower().strip("/")
+	vertical_id = _WEBSITE_VERTICAL_MAP.get(slug, slug.replace("-", "_"))
+
+	# Infer sub-portal from path slug when not provided
+	requested_sub = (sub_portal or "").strip().lower()
+	if not requested_sub:
+		if slug in {"hospital", "healthcare"} or "patient" in slug:
+			requested_sub = "patient"
+		elif "doctor" in slug:
+			requested_sub = "doctor"
+		elif "supplier" in slug:
+			requested_sub = "supplier"
+		else:
+			requested_sub = "customer"
+	if not sub_portal_by_id(requested_sub):
+		requested_sub = "customer"
+
+	ctx = resolve_portal(site=site, company=company, branch=branch)
+	company_name = ctx["company"]
+	branch_name = ctx.get("branch")
+
+	dashboard = get_sub_portal_dashboard(
+		sub_portal=requested_sub,
+		company=company_name,
+		branch=branch_name,
+		user=user,
+	)
+	snapshot = {}
+	if vertical_id and vertical_by_id(vertical_id):
+		snapshot = get_vertical_snapshot(
+			vertical_id=vertical_id,
+			company=company_name,
+			branch=branch_name,
+		)
+
+	# Ensure every vertical panel has working deep links (not design-only)
+	fallback_actions = {
+		"healthcare": [
+			{"label": "Hospital website", "url": "/hospital"},
+			{"label": "Book appointment", "url": "/hospital/booking"},
+			{"label": "Find doctors", "url": "/hospital/doctors"},
+		],
+		"tourism": [
+			{"label": "Tourism website", "url": "/tourism"},
+			{"label": "Browse stay", "url": "/stay"},
+		],
+		"education": [
+			{"label": "Education website", "url": "/education"},
+			{"label": "Apply online", "url": "/education/apply"},
+			{"label": "Programs", "url": "/education/programs"},
+		],
+		"trading": [{"label": "Trading website", "url": "/trading"}],
+		"agriculture": [{"label": "Agriculture website", "url": "/agriculture"}],
+		"restaurant": [{"label": "Restaurant website", "url": "/restaurant"}],
+		"car_rental": [{"label": "Car rental website", "url": "/car-rental"}],
+		"construction": [
+			{"label": "Construction website", "url": "/construction"},
+			{"label": "Apply", "url": "/construction/apply"},
+		],
+		"manufacturing": [{"label": "Manufacturing website", "url": "/manufacturing"}],
+		"engineering": [{"label": "Engineering website", "url": "/engineering"}],
+		"property": [{"label": "Property website", "url": "/property"}],
+		"services": [{"label": "Maintenance website", "url": "/maintenance"}],
+	}
+	if not isinstance(snapshot, dict):
+		snapshot = {}
+	actions = list(snapshot.get("actions") or [])
+	existing_urls = {a.get("url") for a in actions if isinstance(a, dict)}
+	for action in fallback_actions.get(vertical_id, [{"label": "Home", "url": f"/{slug or 'saas'}"}]):
+		if action.get("url") not in existing_urls:
+			actions.append(action)
+	snapshot["actions"] = actions
+
+	# Surface list emptiness as counts for UI clarity
+	list_row_count = 0
+	for group in (dashboard or {}).get("lists") or []:
+		list_row_count += len(group.get("rows") or [])
+
+	todos = []
+	try:
+		todos = frappe.get_all(
+			"ToDo",
+			filters={"allocated_to": user, "status": "Open"},
+			fields=["name", "description", "date", "priority", "status"],
+			order_by="modified desc",
+			limit=12,
+			ignore_permissions=True,
+		)
+	except Exception:
+		todos = []
+
+	notifications = []
+	try:
+		if frappe.db.exists("DocType", "Notification Log"):
+			notifications = frappe.get_all(
+				"Notification Log",
+				filters={"for_user": user},
+				fields=["name", "subject", "type", "read", "creation"],
+				order_by="creation desc",
+				limit=8,
+				ignore_permissions=True,
+			)
+	except Exception:
+		notifications = []
+
+	full_name = frappe.db.get_value("User", user, "full_name") or user
+	return {
+		"authenticated": True,
+		"user": user,
+		"full_name": full_name,
+		"user_type": frappe.db.get_value("User", user, "user_type") or "Website User",
+		"vertical": vertical_id or slug,
+		"sub_portal": requested_sub,
+		"company": company_name,
+		"branch": branch_name,
+		"dashboard": dashboard,
+		"snapshot": snapshot,
+		"todos": todos,
+		"notifications": notifications,
+		"stats": {
+			"cards": len((dashboard or {}).get("cards") or []),
+			"list_groups": len((dashboard or {}).get("lists") or []),
+			"list_rows": list_row_count,
+			"catalog_items": len((snapshot or {}).get("items") or []),
+			"open_todos": len(todos),
+			"notifications": len(notifications),
+			"actions": len((snapshot or {}).get("actions") or []),
+		},
+	}
+
+
 @frappe.whitelist()
 def get_portal_urls(company: str) -> dict:
 	if not company:
