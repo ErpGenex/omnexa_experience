@@ -9,6 +9,7 @@
 		"tab_break_overview",
 		"company",
 		"branch",
+		"activity",
 		"commerce_segment",
 		"tab_break_1",
 		"schedule_section",
@@ -55,6 +56,13 @@
 			"in_list_view": 1,
 			"label": "Branch",
 			"options": "Branch"
+		},
+		{
+			"fieldname": "activity",
+			"fieldtype": "Link",
+			"label": "Activity",
+			"options": "Activity",
+			"description": "Owning activity dimension (T1.8 schedule convention)."
 		},
 		{
 			"description": "Vertical slice for analytics (aligns with Company industry / operating model).",
@@ -140,7 +148,7 @@
 	"grid_page_length": 50,
 	"index_web_pages_for_search": 1,
 	"links": [],
-	"modified": "2026-05-07 12:00:00",
+	"modified": "2026-12-05 00:00:00",
 	"modified_by": "Administrator",
 	"module": "Omnexa Experience",
 	"name": "Booking",
