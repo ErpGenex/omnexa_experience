@@ -9,7 +9,7 @@
  "hide_custom": 0,
  "icon": "customer",
  "idx": 0,
- "is_hidden": 1,
+ "is_hidden": 0,
  "label": "Experience",
  "links": [
   {
@@ -95,12 +95,12 @@
  "name": "Experience",
  "number_cards": [],
  "owner": "Administrator",
- "parent_page": "Customer Experience",
- "public": 0,
+ "parent_page": "",
+ "public": 1,
  "quick_lists": [],
  "restrict_to_domain": "",
  "roles": [],
- "sequence_id": 11.02,
+ "sequence_id": 9.0,
  "shortcuts": [],
  "title": "Experience"
 }
