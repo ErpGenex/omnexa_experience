@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-12-05 23:48:33.032891",
+ "description": "Create or review your first **Web Order** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-06 15:30:15.768709",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-experience-02-web_order",
+ "owner": "Administrator",
+ "reference_document": "Web Order",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Web Order",
+ "validate_action": 1
+}

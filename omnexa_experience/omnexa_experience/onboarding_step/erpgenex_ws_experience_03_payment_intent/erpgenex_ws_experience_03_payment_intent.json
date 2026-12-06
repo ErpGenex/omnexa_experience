@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-12-05 23:48:33.036412",
+ "description": "Create or review your first **Payment Intent** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-06 15:30:15.774746",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-experience-03-payment_intent",
+ "owner": "Administrator",
+ "reference_document": "Payment Intent",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Payment Intent",
+ "validate_action": 1
+}

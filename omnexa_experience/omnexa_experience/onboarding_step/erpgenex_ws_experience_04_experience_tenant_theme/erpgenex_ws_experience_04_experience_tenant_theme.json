@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-12-05 23:48:33.039852",
+ "description": "Create or review your first **Experience Tenant Theme** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-06 15:30:15.780800",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-experience-04-experience_tenant_theme",
+ "owner": "Administrator",
+ "reference_document": "Experience Tenant Theme",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Experience Tenant Theme",
+ "validate_action": 1
+}

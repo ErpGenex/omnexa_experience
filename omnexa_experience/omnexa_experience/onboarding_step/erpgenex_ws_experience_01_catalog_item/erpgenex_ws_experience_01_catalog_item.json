@@ -1,0 +1,21 @@
+{
+ "action": "Create Entry",
+ "action_label": "Create",
+ "creation": "2026-12-05 23:48:33.029341",
+ "description": "Create or review your first **Catalog Item** record from this workspace.",
+ "docstatus": 0,
+ "doctype": "Onboarding Step",
+ "idx": 0,
+ "is_complete": 0,
+ "is_single": 0,
+ "is_skipped": 0,
+ "modified": "2026-12-06 15:30:15.762524",
+ "modified_by": "Administrator",
+ "name": "ERPGENEX-WS-experience-01-catalog_item",
+ "owner": "Administrator",
+ "reference_document": "Catalog Item",
+ "show_form_tour": 0,
+ "show_full_form": 0,
+ "title": "Get started with Catalog Item",
+ "validate_action": 1
+}
