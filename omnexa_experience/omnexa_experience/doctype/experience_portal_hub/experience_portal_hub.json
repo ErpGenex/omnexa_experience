@@ -56,7 +56,10 @@
    "label": "Company",
    "options": "Company",
    "reqd": 1,
-   "unique": 1
+   "unique": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "in_standard_filter": 0
   },
   {
    "fieldname": "default_branch",
