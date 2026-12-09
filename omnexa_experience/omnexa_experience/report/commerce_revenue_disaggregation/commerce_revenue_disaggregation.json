@@ -6,10 +6,43 @@
  "docstatus": 0,
  "doctype": "Report",
  "filters": [
-  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "reqd": 1, "width": "200px"},
-  {"fieldname": "branch", "fieldtype": "Link", "label": "Branch", "options": "Branch", "width": "200px"},
-  {"fieldname": "from_date", "fieldtype": "Date", "label": "From Date", "reqd": 1, "width": "120px"},
-  {"fieldname": "to_date", "fieldtype": "Date", "label": "To Date", "reqd": 1, "width": "120px"}
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "width": "200px"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "width": "200px"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Link",
+   "label": "Activity",
+   "options": "Activity",
+   "reqd": 0,
+   "width": "180px"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "reqd": 1,
+   "width": "120px"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "reqd": 1,
+   "width": "120px"
+  }
  ],
  "is_standard": "Yes",
  "module": "Omnexa Experience",
@@ -18,8 +51,16 @@
  "report_name": "Commerce Revenue Disaggregation",
  "report_type": "Script Report",
  "roles": [
-  {"role": "System Manager"},
-  {"role": "Company Admin"},
-  {"role": "Desk User"}
- ]
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Company Admin"
+  },
+  {
+   "role": "Desk User"
+  }
+ ],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator"
 }

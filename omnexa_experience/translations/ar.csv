@@ -10,9 +10,10 @@ Accounts,حسابات
 Accounts Payable,الذمم الدائنة
 Accounts Receivable,الذمم المدينة
 Actions,إجراءات
+Activity,النشاط
 Activity note,النشاط ملاحظة
 Activity Site,النشاط الموقع
-Activity website demo seeded for {0} ({1}),Activity website demo seeded for {0} ({1})
+Activity website demo seeded for {0} ({1}),النشاط موقع إلكتروني تجريبي seeded لـ {0} ({1})
 Administrator,المسؤول
 Agriculture,الزراعة
 AI & Intelligence,الذكاء الاصطناعي والتحليلات
@@ -26,23 +27,23 @@ Amount total,المبلغ الإجمالي
 API,واجهة API
 Application,تطبيق
 Apply to Desk / ERP,تطبيق إلى المكتب / ERP
-Apply to public website,Apply to public website
+Apply to public website,تطبيق إلى عام موقع إلكتروني
 APPROVED,معتمد
 Asset Insurance,تأمين الأصول
 Assigned To,مُسند إلى
 Assigned To Me,المُسند إليّ
-At least one line is required.,At least one line is required.
-At least one order line is required.,At least one order line is required.
-Attach Image preferred for tenant-managed assets (stored under /files).,Attach Image preferred for tenant-managed assets (stored under /files).
-Attach preferred for tenant-managed icon (stored under /files).,Attach preferred for tenant-managed icon (stored under /files).
+At least one line is required.,في أقل واحد خط مطلوب
+At least one order line is required.,في أقل واحد ترتيب خط مطلوب
+Attach Image preferred for tenant-managed assets (stored under /files).,إرفاق صورة مفضل لـ مستأجر مُدار الأصول (stored تحت /الملفات).
+Attach preferred for tenant-managed icon (stored under /files).,إرفاق مفضل لـ مستأجر مُدار أيقونة (stored تحت /الملفات).
 Attachments,المرفقات
 Audit,التدقيق
 Auth,Auth
-Authorization: Bearer token required.,Authorization: Bearer token required.
+Authorization: Bearer token required.,التفويض: حامل رمز مطلوب.
 auto,آلي
-Availability,Availability
+Availability,توفر
 Avg days to fulfillment (proxy),Avg days to fulfillment (proxy)
-Avg days to invoice (proxy),Avg days to invoice (proxy)
+Avg days to invoice (proxy),Avg الأيام إلى فاتورة (وكيل)
 b2b_api,b2b واجهة API
 Background,خلفية
 Balance Sheet,الميزانية العمومية
@@ -51,7 +52,7 @@ Billing & collections,الفوترة والتحصيل
 Bookable Resource,مورد قابل للحجز
 Bookable resource,Bookable resource
 Bookable Resource Register,سجل مورد قابل للحجز
-bookable_resource is required.,bookable_resource is required.
+bookable_resource is required.,bookable مورد هو مطلوب .
 bookable_service,bookable_service
 Booking,حجز
 Booking does not belong to this company.,حجز يفعل لا ينتمي إلى هذا الشركة.
@@ -61,10 +62,10 @@ Booking Register,سجل حجز
 Bookings,حجوزات
 Bookings & registration,الحجوزات والتسجيل
 BOQ,جدول الكميات
-Both themes must belong to the requested company.,Both themes must belong to the requested company.
+Both themes must belong to the requested company.,يجب أن Both themes ينتمي إلى مطلوب شركة.
 Branch,الفرع
 Branch does not belong to company.,الفرع يفعل لا ينتمي إلى الشركة.
-Branch must belong to the same company.,يجب أن ينتمي الفرع لنفس الشركة.
+Branch must belong to the same company.,يجب أن الفرع ينتمي إلى نفس شركة.
 Brand assets,العلامة أصول
 Branding,Branding
 Budget & cost control,الميزانية وضبط التكلفة
@@ -76,9 +77,9 @@ Campaign ROI,عائد الحملة
 Cancel,إلغاء
 canceled,أُلغي
 Cancelled,ملغى
-Cannot change status after submit from {0} via this form.,Cannot change status after submit from {0} via this form.
+Cannot change status after submit from {0} via this form.,لا يمكن تغيير الحالة بعد إرسال من {0} via هذا نموذج.
 Car Rental,تأجير السيارات
-Car rental,Car rental
+Car rental,إجراء تصحيحي إيجار
 Card Break,قسم
 Cart,Cart
 Cart cannot be modified.,Cart cannot be modified.
@@ -96,18 +97,18 @@ CheckedIn,محدد في
 Checkout,الدفع
 classic,classic
 Classification Code,رمز التصنيف
-Client Secret Token Ref,Client Secret Token Ref
+Client Secret Token Ref,العميل سري رمز Ref
 Closed,مغلق
 Colors (CSS tokens),Colors (CSS tokens)
 comfortable,comfortable
-Commerce Booking Pipeline,Commerce Booking Pipeline
-Commerce Booking Service Hours,Commerce Booking Service Hours
-Commerce Order Cycle Time,Commerce Order Cycle Time
-Commerce Order-to-Cash Pipeline,Commerce Order-to-Cash Pipeline
-Commerce Payment Outcomes,Commerce Payment Outcomes
+Commerce Booking Pipeline,تجارة حجز مسار
+Commerce Booking Service Hours,تجارة حجز خدمة ساعات
+Commerce Order Cycle Time,تجارة أمر دورة الوقت
+Commerce Order-to-Cash Pipeline,تجارة أمر إلى نقدي مسار
+Commerce Payment Outcomes,تجارة السداد Outcomes
 Commerce Revenue Disaggregation,Commerce Revenue Disaggregation
-Commerce segment,Commerce segment
-Commerce Web Order Line Mix,Commerce Web Order Line Mix
+Commerce segment,تجارة قطعة
+Commerce Web Order Line Mix,تجارة Web أمر خط Mix
 Commission Accrual,استحقاق العمولات
 Commission Schedule,جدول العمولات
 compact,compact
@@ -125,7 +126,7 @@ Compliance Exceptions (Tax),استثناءات الامتثال (ضريبي)
 Compliance Exceptions Dashboard,لوحة استثناءات الامتثال
 Compliance Reports,تقارير الامتثال
 Configuration,إعداد
-Configure at least one GL Account for company {0} before checkout.,Configure at least one GL Account for company {0} before checkout.
+Configure at least one GL Account for company {0} before checkout.,حساب إعداد في أقل واحد الأستاذ العام لـ company {0} before checkout.
 Confirmed,مؤكد
 Construction,المقاولات
 Construction & Engineering,المقاولات والهندسة
@@ -136,7 +137,11 @@ Core ERP,ERP الأساسي
 Cost Center,مركز التكلفة
 Country,الدولة
 Create,إنشاء
-Create at least one branch for this company first.,Create at least one branch for this company first.
+Create at least one branch for this company first.,أنشئ في أقل واحد فرع لـ هذا شركة أول.
+Create or review your first **Catalog Item** record from this workspace.,أنشئ أو راجع أول سجل **عنصر الفهرس** من مساحة العمل هذه.
+Create or review your first **Experience Tenant Theme** record from this workspace.,أنشئ أو راجع أول سجل **سمة المستأجر** من مساحة العمل هذه.
+Create or review your first **Payment Intent** record from this workspace.,أنشئ أو راجع أول سجل **نية الدفع** من مساحة العمل هذه.
+Create or review your first **Web Order** record from this workspace.,أنشئ أو راجع أول سجل **طلب ويب** من مساحة العمل هذه.
 Created,تاريخ الإنشاء
 Credit Engine,محرك الائتمان
 Credit Risk,مخاطر الائتمان
@@ -149,8 +154,8 @@ Custom Documents,المستندات المخصصة
 Customer,العميل
 Customer and Payment,العميل و السداد
 Customer Email,العميل البريد الإلكتروني
-Customer Email is mandatory for active bookings.,Customer Email is mandatory for active bookings.
-Customer Email is mandatory once order enters payment/fulfillment lifecycle.,Customer Email is mandatory once order enters payment/fulfillment lifecycle.
+Customer Email is mandatory for active bookings.,العميل البريد الإلكتروني هو إلزامي لـ نشط حجوزات.
+Customer Email is mandatory once order enters payment/fulfillment lifecycle.,العميل البريد الإلكتروني هو إلزامي مرة ترتيب enters دفعة/fulfillment lifecycle.
 customer_email is not valid.,عميل البريد الإلكتروني هو لا صالح .
 Customers portal,عملاء بوابة
 dark,dark
@@ -161,13 +166,13 @@ Description,الوصف
 Design & quantities (BOQ),التصميم والكميات (جدول الكميات)
 Desk,المكتب
 Desk base font size,Desk base font size
-Desk base font size must be one of {0}.,Desk base font size must be one of {0}.
-Desk radius style,Desk radius style
-Desk radius style must be one of {0}.,Desk radius style must be one of {0}.
+Desk base font size must be one of {0}.,المكتب base font حجم يجب يكون واحد من {0}.
+Desk radius style,المكتب radius نمط
+Desk radius style must be one of {0}.,يجب أن المكتب radius نمط يكون واحد من {0}.
 Desk theme mode,المكتب سمة وضع
-"Desk theme mode must be auto, light, or dark.","Desk theme mode must be auto, light, or dark."
-Desk UI density,Desk UI density
-Desk UI density must be one of {0}.,Desk UI density must be one of {0}.
+"Desk theme mode must be auto, light, or dark.","المكتب سمة وضع يجب يكون آلي, light, أو dark."
+Desk UI density,المكتب واجهة المستخدم كثافة
+Desk UI density must be one of {0}.,يجب أن المكتب واجهة المستخدم كثافة يكون واحد من {0}.
 Desk User,المكتب مستخدم
 Details,التفاصيل
 Development Budget,ميزانية التطوير
@@ -180,9 +185,9 @@ Documents & Integration,المستندات والتكامل
 DRAFT,مسودة
 Draft,مسودة
 Duplicate,نسخ
-Duplicate Idempotency Key for this company.,Duplicate Idempotency Key for this company.
+Duplicate Idempotency Key for this company.,نسخ Idempotency مفتاح لـ هذا شركة.
 E-Invoice,الفاتورة الإلكترونية
-Each line must be an object.,Each line must be an object.
+Each line must be an object.,كل خط يجب يكون object.
 Edit,تعديل
 Education,التعليم
 Enable public portal,تفعيل عام بوابة
@@ -198,7 +203,7 @@ ERPGENEX — Core ERP,ERPGENEX — ERP الأساسي
 ERPGENEX — Dashboard,ERPGENEX — لوحة المعلومات
 erpgenex_theme_0426,erpgenex_theme_0426
 Escalation Rule,قاعدة تصعيد الإيجار
-ETA / EGS Item Code,ETA / EGS Item Code
+ETA / EGS Item Code,ETA / رمز EGS الصنف
 Event,حدث
 Executive Dashboard,لوحة المدير التنفيذية
 Expected fulfillment date,Expected fulfillment date
@@ -222,7 +227,7 @@ Favicon URL,Favicon URL
 Field PWA,تطبيق الميدان
 Filters,المرشحات
 Filters Applied,الفلاتر المطبقة
-Finance / banks / loans,Finance / banks / loans
+Finance / banks / loans,مالية / البنوك / القروض
 Finance Control Exceptions,استثناءات الضوابط المالية
 Finance Control Violations,مخالفات الضوابط المالية
 Finance Controls,الضوابط المالية
@@ -232,7 +237,7 @@ Finance SoD Blocks,حظر فصل المهام (SoD)
 Finance Workcenter,مركز عمل المالية
 Financial Services,مالي الخدمات
 Fixed Assets,الأصول الثابتة
-Follow company business activity,Follow company business activity
+Follow company business activity,Follow شركة أعمال نشاط
 Font stack (sans),Font stack (sans)
 "Font stack may only contain letters, digits, commas, spaces, hyphens, and quotes (max 200).","Font stack may only contain letters, digits, commas, spaces, hyphens, and quotes (max 200)."
 Foreground,مقدمة
@@ -240,59 +245,63 @@ Form,نموذج
 From Date and To Date are required.,تاريخ من التاريخ و إلى مطلوبة
 Fulfilled,Fulfilled
 Further,المزيد
-Future link to omnexa_trading Item — text stub until Item exists,Future link to omnexa_trading Item — text stub until Item exists
+Future link to omnexa_trading Item — text stub until Item exists,عقود آجلة رابط إلى omnexa التجارة الصنف — text stub حتى الصنف exists
 Gateway,بوابة
 General,عام
 General Ledger,دفتر الأستاذ العام
 Generated at,أُنشئ في
 Generated by,أُنشئ بواسطة
+Get started with Catalog Item,ابدأ بـ عنصر الفهرس
+Get started with Experience Tenant Theme,ابدأ بـ سمة المستأجر
+Get started with Payment Intent,ابدأ بـ نية الدفع
+Get started with Web Order,ابدأ بـ طلب ويب
 GL Account,حساب GL
 Global Defaults,الإعدادات العامة
-global_midnight_blue,global_midnight_blue
+global_midnight_blue,عالمي منتصف الليل blue
 global_minimal_light,global_minimal_light
 Governance,الحوكمة
 Governance Overview,نظرة عامة على الحوكمة
 Grand Total,الكلي الإجمالي
 Grand total,الكلي الإجمالي
 Grand total (header),الكلي الإجمالي (رأس)
-Grand Total must be greater than zero.,Grand Total must be greater than zero.
+Grand Total must be greater than zero.,يجب أن الكلي الإجمالي يكون أكبر من من صفر.
 Guest,زائر
-Guest hold TTL end; null for non-hold bookings. Expired holds are auto-cancelled before overlap checks.,Guest hold TTL end; null for non-hold bookings. Expired holds are auto-cancelled before overlap checks.
+Guest hold TTL end; null for non-hold bookings. Expired holds are auto-cancelled before overlap checks.,زائر معلق TTL نهاية; فارغ لـ غير معلق حجوزات. منتهي holds هم آلي ملغى قبل تداخل checks.
 Handover & defects (snagging),التسليم والعيوب
 Handover Package,حزمة التسليم
 Healthcare,الرعاية الصحية
-Healthcare / clinics,Healthcare / clinics
+Healthcare / clinics,الرعاية الصحية / clinics
 Help,مساعدة
-Hero background on the public activity website. Leave empty for a professional default image.,Hero background on the public activity website. Leave empty for a professional default image.
+Hero background on the public activity website. Leave empty for a professional default image.,Hero خلفية في عام نشاط موقع إلكتروني. إجازة فارغ لـ a professional default image.
 Hero image,Hero image
-Hold,Hold
-Hold expired. Create a new hold.,Hold expired. Create a new hold.
-Hold Expires At,Hold Expires At
-Hold Expires At is mandatory while booking is on hold.,Hold Expires At is mandatory while booking is on hold.
-hold_ttl_minutes must be between 1 and 120.,hold_ttl_minutes must be between 1 and 120.
+Hold,معلق
+Hold expired. Create a new hold.,معلق منتهي. أنشئ جديد معلق.
+Hold Expires At,معلق ينتهي في
+Hold Expires At is mandatory while booking is on hold.,معلق ينتهي في هو إلزامي أثناء حجز هو في معلق.
+hold_ttl_minutes must be between 1 and 120.,يجب أن معلق ttl الدقائق يكون بين 1 و 120.
 Home,الرئيسية
-Hotel Assets (إدارة أصول الفنادق),Hotel Assets (إدارة أصول الفنادق)
+Hotel Assets (إدارة أصول الفنادق),Hotel الأصول (إدارة أصول الفنادق)
 HR,الموارد البشرية
 Icon,أيقونة
 Idempotency,Idempotency
 Idempotency Key,Idempotency Key
-idempotency_key does not match this cart.,idempotency_key does not match this cart.
+idempotency_key does not match this cart.,idempotency مفتاح يفعل ليس مطابقة هذا cart .
 idempotency_key is required.,idempotency_key is required.
 IFRS 16 Liability,التزام الإيجار IFRS 16
 In Progress,قيد التنفيذ
 Industry Solutions,حلول القطاعات
 Insights,رؤى وتحليلات
-Install and migrate omnexa_experience first.,Install and migrate omnexa_experience first.
-Install and migrate omnexa_healthcare for Healthcare activity demo.,Install and migrate omnexa_healthcare for Healthcare activity demo.
+Install and migrate omnexa_experience first.,تثبيت و ترحيل omnexa خبرة أول .
+Install and migrate omnexa_healthcare for Healthcare activity demo.,تثبيت و ترحيل omnexa الرعاية الصحية لـ الرعاية الصحية نشاط تجريبي.
 Intents,Intents
 Internal Item Code,رمز داخلي الصنف
-Invalid booking status transition: {0} → {1}.,Invalid booking status transition: {0} → {1}.
+Invalid booking status transition: {0} → {1}.,غير صالح حجز حالة transition: {0} → {1}.
 Invalid lines JSON.,البنود JSON . غير صالح
-Invalid or expired theme preview token.,أو منتهي سمة معاينة رمز . غير صالح
-Invalid payment intent status transition: {0} → {1}.,Invalid payment intent status transition: {0} → {1}.
-Invalid payment status received from webhook.,Invalid payment status received from webhook.
+Invalid or expired theme preview token.,أو منتهي سمة معاينة رمز. غير صالح
+Invalid payment intent status transition: {0} → {1}.,الدفع نية الحالة transition: {0} → {1}. غير صالح
+Invalid payment status received from webhook.,الدفع الحالة مستلم من webhook . غير صالح
 Invalid portal token.,بوابة رمز. غير صالح
-Invalid status transition: {0} → {1}.,Invalid status transition: {0} → {1}.
+Invalid status transition: {0} → {1}.,غير صالح الحالة transition: {0} → {1}.
 Inventory & development context,المخزون وسياق التطوير
 Inventory KPI Dashboard,لوحة مؤشرات المخزون
 Inventory KPIs,مؤشرات المخزون
@@ -314,17 +323,17 @@ Last Month,الشهر الماضي
 Last Week,الأسبوع الماضي
 Lead acquisition & qualification,اكتساب العملاء وتأهيلهم
 Leasing & occupancy (IFRS 16 / IPSAS rent),التأجير والإشغال (IFRS 16 / IPSAS)
-Leasing / equipment finance,Leasing / equipment finance
+Leasing / equipment finance,تأجير / معدات مالية
 Leasing Finance,التمويل التأجيري
 Leasing Mandate,تفويض تأجير
 light,light
-Line net,Line net
-Line net + tax,Line net + tax
+Line net,خط صافي
+Line net + tax,خط net + ضريبة
 Line Note,ملاحظة البند
 Line Reference,خط المرجع
 Line tax,خط ضريبة
 Lines,البنود
-Lines and Totals,Lines and Totals
+Lines and Totals,البنود و الإجماليات
 lines must be a JSON array.,lines must be a JSON array.
 List,قائمة
 Loan,قرض
@@ -353,22 +362,22 @@ My work,عملي
 Name,الاسم
 Naming Series,Naming Series
 New,جديد
-No previous published theme available for rollback.,No previous published theme available for rollback.
+No previous published theme available for rollback.,لا سابق منشور سمة متاح لـ تراجع.
 None,لا شيء
 Not permitted,Not permitted
 Notifications,الإشعارات
 Number Card,بطاقة رقمية
 Occupancy,الإشغال
-offline_web,offline_web
+offline_web,غير متصل web
 Omnexa Accounting Settings,إعدادات محاسبة Omnexa
 Omnexa Marketplace Settings,إعدادات سوق Omnexa
 Omnexa Purchase Settings,إعدادات مشتريات Omnexa
 Omnexa Sales Settings,إعدادات مبيعات Omnexa
 Omnexa Settings,إعدادات Omnexa
 Omnexa Stock Settings,إعدادات مخزون Omnexa
-Only Administrator can seed activity website demos.,Only Administrator can seed activity website demos.
-Only draft carts can be checked out.,Only draft carts can be checked out.
-Only draft holds can be confirmed.,Only draft holds can be confirmed.
+Only Administrator can seed activity website demos.,فقط المسؤول يمكن بذرة نشاط موقع إلكتروني demos.
+Only draft carts can be checked out.,فقط مسودة carts يمكن يكون مفحوص خارج.
+Only draft holds can be confirmed.,فقط مسودة holds يمكن يكون مؤكد.
 Open,مفتوح
 Open in New Tab,فتح في جديد تبويب
 Open report Compliance Exceptions Dashboard,فتح تقرير لوحة استثناءات الامتثال
@@ -378,7 +387,7 @@ Order,أمر
 Order channel,أمر قناة
 Order does not belong to this store.,أمر يفعل لا ينتمي إلى هذا متجر.
 Order-to-cash,أمر إلى نقد
-Order-to-cash lifecycle for digital commerce. Status reflects performance obligation progress; revenue recognition is anchored to Sales Invoice on submit (IFRS 15 / ASC 606 exposure).,Order-to-cash lifecycle for digital commerce. Status reflects performance obligation progress; revenue recognition is anchored to Sales Invoice on submit (IFRS 15 / ASC 606 exposure).
+Order-to-cash lifecycle for digital commerce. Status reflects performance obligation progress; revenue recognition is anchored to Sales Invoice on submit (IFRS 15 / ASC 606 exposure).,أمر إلى نقدي lifecycle لـ digital تجارة. الحالة reflects أداء obligation تقدم; إيراد تقدير هو anchored إلى المبيعات الفاتورة في إرسال (IFRS 15 / ASC 606 تعرض).
 Orders,الطلبات
 Other,أخرى
 Overdue,متأخر
@@ -386,21 +395,23 @@ Overview,نظرة عامة
 Owner,المالك
 Owner reporting & trust accounting,تقارير الملاك والحسابات الائتمانية
 Owner Statement,كشف حساب المالك
+Owning activity dimension (T1.8 schedule convention).,Owning activity dimension (T1.8 schedule convention).
+Owning business activity (org scope).,Owning أعمال نشاط (منظمة نطاق).
 Page,صفحة
 Patient,المريض
 Patients portal,مرضى بوابة
 Payload must be a JSON object.,Payload must be a JSON object.
-Payload must include a valid company for new themes.,Payload must include a valid company for new themes.
-Payload required.,Payload required.
+Payload must include a valid company for new themes.,يجب أن حمولة include صالح الشركة لـ جديد themes.
+Payload required.,حمولة مطلوب.
 Payment,السداد
 Payment Entry,سند قبض/صرف
 Payment Intent,نية الدفع
-Payment Intent amount must be greater than zero.,Payment Intent amount must be greater than zero.
+Payment Intent amount must be greater than zero.,يجب أن السداد النية مبلغ يكون أكبر من من صفر.
 Payment Intent is mandatory before confirming/checking-in/completing booking.,Payment Intent is mandatory before confirming/checking-in/completing booking.
 Payment Intent Register,سجل نية الدفع
 Payment Plan Item,بند خطة السداد
 Payment Reference,السداد المرجع
-Payment Reference is mandatory for processing/succeeded/refunded states.,Payment Reference is mandatory for processing/succeeded/refunded states.
+Payment Reference is mandatory for processing/succeeded/refunded states.,السداد المرجع هو إلزامي لـ قيد المعالجة/succeeded/مسترد states.
 payment_intent is required.,الدفع نية مطلوب
 PENDING,قيد الانتظار
 Pending,قيد الانتظار
@@ -422,8 +433,8 @@ PMC Rent Billing Register,سجل فوترة الإيجار
 PMC Rent Roll,سجل الإيجارات
 PMC Rental Contract Register,سجل عقود الإيجار
 Portal is disabled for this company.,بوابة هو معطّل لـ هذا الشركة.
-Portal name (Arabic),Portal name (Arabic)
-Portal name (English),Portal name (English)
+Portal name (Arabic),بوابة اسم (العربية)
+Portal name (English),بوابة اسم (الإنجليزية)
 Portal not found or disabled.,بوابة لا وُجد أو معطّل.
 Portal Title,بوابة العنوان
 Portal Type,نوع بوابة
@@ -431,7 +442,7 @@ Portfolio & asset registry,المحفظة وسجل الأصول
 pos,نقطة البيع
 Posting,ترحيل
 Primary,أساسي
-Primary and Primary contrast must reach at least {0}:1 contrast (WCAG non-text baseline). Current: {1:.2f}:1.,Primary and Primary contrast must reach at least {0}:1 contrast (WCAG non-text baseline). Current: {1:.2f}:1.
+Primary and Primary contrast must reach at least {0}:1 contrast (WCAG non-text baseline). Current: {1:.2f}:1.,يجب أن أساسي و أساسي contrast الوصول في أقل {0}:1 contrast (WCAG غير text خط أساس). حالي: {1:.2f}:1.
 Primary color,أساسي لون
 Primary contrast,Primary contrast
 Priority,الأولوية
@@ -448,20 +459,20 @@ Property / real estate,Property / real estate
 Property Management,إدارة العقارات
 Property Sales Booking Register,سجل حجوزات البيع
 Property Sales Lead,عميل مبيعات عقارية
-Public URL: /portal?site=your-slug,Public URL: /portal?site=your-slug
-Public website scope,Public website scope
-Publish metadata,Publish metadata
-Publish Note,Publish Note
-Published,Published
-Published At,Published At
-Published By,Published By
+Public URL: /portal?site=your-slug,عام URL : / بوابة ? موقع = خاصتك - slug
+Public website scope,عام موقع إلكتروني نطاق
+Publish metadata,نشر بيانات وصفية
+Publish Note,نشر ملاحظة
+Published,منشور
+Published At,منشور في
+Published By,منشور بواسطة
 Purchase Invoice,فاتورة شراء
 Purchase Register,سجل المشتريات
 Qty,الكمية
-Qty sold,Qty sold
-Quantity must be positive.,Quantity must be positive.
+Qty sold,الكمية sold
+Quantity must be positive.,يجب أن الكمية يكون إيجابي.
 Rate,السعر
-Rate cannot be negative.,Rate cannot be negative.
+Rate cannot be negative.,السعر لا يمكن يكون سالب.
 RE BOQ,جدول كميات التطوير
 RE Development,التطوير العقاري
 RE Handover Package,حزمة التسليم
@@ -490,8 +501,8 @@ requires_confirmation,requires_confirmation
 requires_payment_method,يتطلب الدفع طريقة
 Reservation register,سجل الحجوزات
 Reservations & unit holds,الحجوزات وحجز الوحدات
-Resource belongs to a different company.,Resource belongs to a different company.
-Resource booking lifecycle with explicit states for operations and customer journey (service delivery / SLA).,Resource booking lifecycle with explicit states for operations and customer journey (service delivery / SLA).
+Resource belongs to a different company.,مورد ينتمي إلى مختلف شركة.
+Resource booking lifecycle with explicit states for operations and customer journey (service delivery / SLA).,مورد حجز lifecycle مع explicit states لـ العمليات و عميل journey (خدمة تسليم / اتفاقية مستوى الخدمة).
 Resource does not belong to this company.,مورد يفعل لا ينتمي إلى هذا الشركة.
 Resource Name,اسم مورد
 Resource Owner,مورد المالك
@@ -499,9 +510,10 @@ Restaurant,المطاعم
 Restaurant / F&B,المطاعم / F&B
 "Return here for shortcuts, charts, and lists for **Audit & Compliance**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **التدقيق والامتثال**.
 "Return here for shortcuts, charts, and lists for **Core ERP**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **ERP الأساسي**.
+"Return here for shortcuts, charts, and lists for **Experience**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **خبرة**.
 Role,الدور
 rounded,rounded
-Row {0}: Catalog Item must belong to the same company.,يجب أن ينتمي صف {0}: الفهرس الصنف لنفس الشركة.
+Row {0}: Catalog Item must belong to the same company.,يجب أن صف {0}: الفهرس الصنف ينتمي إلى نفس شركة.
 Sales Booking,حجز بيع
 Sales booking register,سجل حجوزات البيع
 Sales Commission Accrual,استحقاق عمولات المبيعات
@@ -515,38 +527,38 @@ Schedule,جدولة
 Scheduling,Scheduling
 Search or type a command,ابحث أو اكتب أمرًا
 Search or type a command ({0}),ابحث أو اكتب أمرًا ({0})
-Selected theme has never been published.,Selected theme has never been published.
+Selected theme has never been published.,محدد سمة لديه never كان منشور.
 Sell,المبيعات
 service,خدمة
 Service hours (total),خدمة ساعات (الإجمالي)
-Service minutes (avg),Service minutes (avg)
+Service minutes (avg),خدمة الدقائق (avg)
 Service minutes (total),خدمة دقائق (الإجمالي)
 Services,الخدمات
-Set omnexa_experience_portal_api_token in site_config to enable portal /me APIs.,Set omnexa_experience_portal_api_token in site_config to enable portal /me APIs.
+Set omnexa_experience_portal_api_token in site_config to enable portal /me APIs.,مجموعة omnexa خبرة بوابة واجهة برمجة رمز في موقع إعداد إلى تفعيل بوابة /لي واجهات برمجة التطبيقات.
 Settings,الإعدادات
 Shortcut,اختصار
-Site slug,Site slug
-Site slug or company is required.,Site slug or company is required.
-Slot Duration (minutes),Slot Duration (minutes)
+Site slug,الموقع slug
+Site slug or company is required.,الموقع slug أو شركة مطلوب
+Slot Duration (minutes),Slot مدة (الدقائق)
 Slot overlaps with booking {0},Slot overlaps with booking {0}
 Slug,Slug
-slug is required.,slug is required.
-Slug must be unique per company.,Slug must be unique per company.
+slug is required.,slug مطلوب
+Slug must be unique per company.,يجب أن Slug يكون فريد لكل شركة.
 SME Microfinance,التمويل متناهي الصغر
 SME Retail Finance,تمويل المنشآت والتجزئة
 soft,soft
 spacious,spacious
 Start,بدء
-start and end datetimes are required.,start and end datetimes are required.
+start and end datetimes are required.,بدء و نهاية datetimes هم مطلوب.
 Status,الحالة
-status must be Draft or Confirmed.,يجب أن الحالة يكون مسودة أو مؤكد.
+status must be Draft or Confirmed.,يجب أن حالة يكون مسودة أو مؤكد.
 Statutory Audit,المراجعة القانونية
 Stock,المخزون
 Store,مخزن
 Sub-portals (roles),Sub-portals (roles)
 Subcontract,مقاول باطن
 Submit,إرسال
-Submit only allowed from Draft or Pending Payment (current: {0}).,Submit only allowed from Draft or Pending Payment (current: {0}).
+Submit only allowed from Draft or Pending Payment (current: {0}).,إرسال فقط مسموح من مسودة أو قيد الانتظار السداد (حالي: {0}).
 succeeded,succeeded
 Supplier,المورد
 Suppliers portal,موردون بوابة
@@ -554,7 +566,7 @@ Supporting Attachment,مرفق داعم
 Surface,السطح
 System Manager,مدير النظام
 Tagline (Arabic),Tagline (Arabic)
-Tagline (English),Tagline (English)
+Tagline (English),Tagline (الإنجليزية)
 Task List,قائمة المهام
 Tax,ضريبة
 Tax Amount,ضريبة المبلغ
@@ -564,8 +576,8 @@ Theme does not belong to this company.,سمة يفعل لا ينتمي إلى ه
 Theme not found.,لم يُعثر على سمة
 Theme preset,Theme preset
 Theme preview token required.,سمة معاينة رمز مطلوب.
-Themes must belong to the same company.,Themes must belong to the same company.
-This cart is already linked to another customer email.,This cart is already linked to another customer email.
+Themes must belong to the same company.,يجب أن Themes ينتمي إلى نفس شركة.
+This cart is already linked to another customer email.,هذا cart هو بالفعل مرتبط إلى آخر عميل بريد إلكتروني.
 This Month,هذا الشهر
 This order cannot be submitted.,هذا أمر لا يمكن يكون مُرسل.
 This Week,هذا الأسبوع
@@ -574,13 +586,13 @@ Title (AR),العنوان (AR)
 Title (EN),العنوان (EN)
 Today,اليوم
 ToDo,مهمة
-Too many lines.,أيضًا كثير البنود .
+Too many lines.,أيضًا كثير lines.
 Total,الإجمالي
 Tourism,السياحة
 Tourism / hospitality,Tourism / hospitality
 Trading,التجارة
 Trading & Manufacturing,التجارة والتصنيع
-Trading / commerce,Trading / commerce
+Trading / commerce,التجارة / تجارة
 Trial Balance,ميزان المراجعة
 Type and Mapping,Type and Mapping
 Typography,Typography
@@ -590,9 +602,9 @@ Unit inventory & sales readiness,مخزون الوحدات وجاهزية الب
 Unit inventory overview,نظرة عامة على مخزون الوحدات
 Unit Reservation,حجز وحدة
 Unit Reservation Register,سجل حجز الوحدات
-Unknown business activity.,غير معروف أعمال نشاط .
+Unknown business activity.,غير معروف أعمال نشاط.
 Unknown catalog item: {0},غير معروف فهرس صنف : { 0 }
-Unknown sub-portal.,Unknown sub-portal.
+Unknown sub-portal.,غير معروف sub بوابة.
 Update,تحديث
 Validation,التحقق
 Vehicle Finance,تمويل المركبات
@@ -602,21 +614,21 @@ Vertical slice for catalog / storefront analytics.,Vertical slice for catalog / 
 Warehouse,المستودع
 Web Order,طلب ويب
 Web Order Line,بند طلب ويب
-Web Order must belong to the same company.,يجب أن ينتمي طلب ويب لنفس الشركة.
+Web Order must belong to the same company.,يجب أن طلب ويب ينتمي إلى نفس شركة.
 Web Order not found.,لم يُعثر على طلب ويب
 Web Order Register,سجل طلب ويب
-Website Manager,Website Manager
-"When enabled, the public site shows only the vertical matching Company → Business Activity.","When enabled, the public site shows only the vertical matching Company → Business Activity."
-"When enabled, this row becomes the active Desk / ERP theme for users of the same company.","When enabled, this row becomes the active Desk / ERP theme for users of the same company."
-"When enabled, this row becomes the only active public-web token override for the site (others are cleared).","When enabled, this row becomes the only active public-web token override for the site (others are cleared)."
+Website Manager,موقع إلكتروني مدير
+"When enabled, the public site shows only the vertical matching Company → Business Activity.","عند مفعّل, عام موقع shows فقط vertical مطابقة الشركة → أعمال النشاط."
+"When enabled, this row becomes the active Desk / ERP theme for users of the same company.","عند مفعّل, هذا صف becomes نشط المكتب / تخطيط موارد المؤسسات سمة لـ المستخدمون من نفس شركة."
+"When enabled, this row becomes the only active public-web token override for the site (others are cleared).","عند مفعّل, هذا صف becomes فقط نشط عام web رمز override لـ موقع (others هم مسوّى)."
 Workflow,سير عمل
 Workspace,مساحة العمل
 Workspaces,مساحات العمل
 Yesterday,أمس
 You are ready to work in Core ERP.,أنت جاهز للعمل في ERP الأساسي.
 {0} must be a #RRGGBB hex color.,{0} must be a #RRGGBB hex color.
-{0} must be a valid http(s) URL or /files path.,{0} must be a valid http(s) URL or /files path.
-{0} must be at most {1} characters.,{0} must be at most {1} characters.
+{0} must be a valid http(s) URL or /files path.,يجب أن {0} يكون صالح http(s) رابط أو /الملفات مسار.
+{0} must be at most {1} characters.,{0} يجب يكون في معظم {1} characters.
 "{0} must not contain quotes, backslashes, angle brackets, or newlines.","{0} must not contain quotes, backslashes, angle brackets, or newlines."
 ✅ Handover,✅ التسليم
 🎯 CRM,🎯 إدارة العملاء

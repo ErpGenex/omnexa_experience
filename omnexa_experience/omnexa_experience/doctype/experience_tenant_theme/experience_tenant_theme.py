@@ -12,6 +12,7 @@ from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, now_datetime, validate_url
 
 from omnexa_theme_manager.theme_presets import get_theme_preset
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 _HEX6 = re.compile(r"^#[0-9A-Fa-f]{6}$")
 _FONT_STACK_SAFE = re.compile(r"^[a-zA-Z0-9, \-\.'\"]{1,200}$")
@@ -103,6 +104,9 @@ def _norm_asset_url(label: str, value: str | None) -> str | None:
 
 
 class ExperienceTenantTheme(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="ETT-", digits=5)
 	def _apply_preset_defaults(self):
 		preset = get_theme_preset(getattr(self, "theme_preset", None))
 		for fieldname in (
