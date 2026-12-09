@@ -372,5 +372,6 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "track_changes": 1
+ "track_changes": 1,
+ "search_fields": "theme_preset,desk_theme_mode"
 }
