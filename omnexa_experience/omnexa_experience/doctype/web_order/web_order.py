@@ -7,6 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import flt
 
 from omnexa_accounting.utils.party import get_or_create_web_guest_customer
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 _WEB_ORDER_POST_SUBMIT_TRANSITIONS = {
 	"Invoiced": {"Fulfilled", "Cancelled"},
@@ -37,6 +38,9 @@ def _default_income_gl(company: str) -> str | None:
 
 
 class WebOrder(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="WEB-", digits=5)
 	def validate(self):
 		self._normalize_legacy_status()
 		self._validate_branch_company()

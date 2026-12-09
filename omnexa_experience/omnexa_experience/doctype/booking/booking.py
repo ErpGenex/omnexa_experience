@@ -5,6 +5,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.utils import get_datetime, now_datetime
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 _ACTIVE_OVERLAP_STATUSES = ("Draft", "Hold", "Confirmed", "CheckedIn")
 
@@ -35,6 +36,9 @@ def _cancel_expired_draft_holds(bookable_resource: str) -> None:
 
 
 class Booking(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="BOOKI-", digits=5)
 	def validate(self):
 		s = get_datetime(self.start_datetime)
 		e = get_datetime(self.end_datetime)

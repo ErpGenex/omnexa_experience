@@ -4,6 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from omnexa_accounting.utils.enterprise_codes import ensure_invoice_name
 
 _PAYMENT_INTENT_TRANSITIONS = {
 	"requires_payment_method": {"requires_confirmation", "processing", "canceled", "failed"},
@@ -18,6 +19,9 @@ _PAYMENT_INTENT_TRANSITIONS = {
 
 
 class PaymentIntent(Document):
+
+	def autoname(self):
+		ensure_invoice_name(self, prefix="PAYME-", digits=5)
 	def validate(self):
 		if self.web_order and frappe.db.get_value("Web Order", self.web_order, "company") != self.company:
 			frappe.throw(_("Web Order must belong to the same company."), title=_("Validation"))
