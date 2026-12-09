@@ -20,7 +20,7 @@ _WEB_ORDER_POST_SUBMIT_TRANSITIONS = {
 def _default_income_gl(company: str) -> str | None:
 	"""Prefer a leaf **Income** GL for the company; otherwise any non-group GL."""
 	acc = frappe.db.get_value(
-		"GL Account",
+		"Chart of Account",
 		{"company": company, "is_group": 0, "account_type": "Income"
 	},
 		"name",
@@ -29,7 +29,7 @@ def _default_income_gl(company: str) -> str | None:
 	if acc:
 		return acc
 	return frappe.db.get_value(
-		"GL Account",
+		"Chart of Account",
 		{"company": company, "is_group": 0
 	},
 		"name",

@@ -109,13 +109,13 @@ class TestOmnexaExperience(FrappeTestCase):
 		return c.name
 
 	def _income_gl(self, number="8800", name="Web Checkout Revenue"):
-		if frappe.db.exists("GL Account", {"company": self.company, "account_number": number
+		if frappe.db.exists("Chart of Account", {"company": self.company, "account_number": number
 	}):
 			return frappe.db.get_value(
-				"GL Account", {"company": self.company, "account_number": number
+				"Chart of Account", {"company": self.company, "account_number": number
 	}, "name"
 			)
-		g = frappe.new_doc("GL Account")
+		g = frappe.new_doc("Chart of Account")
 		g.company = self.company
 		g.account_number = number
 		g.account_name = name
