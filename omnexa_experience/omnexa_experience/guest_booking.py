@@ -50,6 +50,16 @@ def _serialize_booking_doc(b) -> dict:
 	)
 
 
+def _assert_booking_email(row: dict, customer_email: str | None) -> None:
+	"""Guests must prove ownership by supplying the booking's customer_email —
+	booking names are sequential (BOOKI-YYYY-NNNNN) and enumerable, so the name
+	alone is not a capability."""
+	stored_email = (row.get("customer_email") or "").strip().lower()
+	given_email = (customer_email or "").strip().lower()
+	if not stored_email or not given_email or given_email != stored_email:
+		frappe.throw(_("Booking not found."), frappe.DoesNotExistError, title=_("Booking"))
+
+
 def _fetch_booking_dict(name: str, company: str) -> dict | None:
 	rows = frappe.get_all(
 		"Booking",
@@ -120,7 +130,7 @@ def list_confirmed_bookings_for_resource(
 		frappe.throw(_("end must be after start."), title=_("Booking"))
 
 	# Busy slots only — never expose booking names or customer PII to guests.
-	# (Names are capability identifiers for get/cancel; emails are PII.)
+	# (Names are sequential and enumerable; emails are PII.)
 	rows = frappe.get_all(
 		"Booking",
 		filters={
@@ -229,7 +239,11 @@ def create_guest_booking(
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
 @rate_limit(limit=60, seconds=60, methods=["GET"])
-def get_guest_booking(booking: str | None = None, company: str | None = None):
+def get_guest_booking(
+	booking: str | None = None,
+	company: str | None = None,
+	customer_email: str | None = None,
+):
 	if not booking:
 		frappe.throw(_("Booking not found."), frappe.DoesNotExistError, title=_("Booking"))
 	if not company:
@@ -237,6 +251,7 @@ def get_guest_booking(booking: str | None = None, company: str | None = None):
 	row = _fetch_booking_dict(booking, company)
 	if not row:
 		frappe.throw(_("Booking not found."), frappe.DoesNotExistError, title=_("Booking"))
+	_assert_booking_email(row, customer_email)
 	return _serialize_booking_dict(row)
 
 
@@ -257,10 +272,7 @@ def cancel_guest_booking(booking: str | None = None, company: str | None = None,
 	row = _fetch_booking_dict(booking, company)
 	if not row:
 		frappe.throw(_("Booking not found."), frappe.DoesNotExistError, title=_("Booking"))
-	stored_email = (row.get("customer_email") or "").strip().lower()
-	given_email = (customer_email or "").strip().lower()
-	if not stored_email or not given_email or given_email != stored_email:
-		frappe.throw(_("Booking not found."), frappe.DoesNotExistError, title=_("Booking"))
+	_assert_booking_email(row, customer_email)
 	if row["status"] == "Cancelled":
 		return _serialize_booking_dict(row)
 	frappe.db.set_value("Booking", booking, "status", "Cancelled", update_modified=True)
@@ -300,10 +312,12 @@ def confirm_guest_booking(
 	booking: str | None = None,
 	company: str | None = None,
 	payment_intent: str | None = None,
+	customer_email: str | None = None,
 ):
 	"""
 	Promote a **Draft** hold to **Confirmed**. Idempotent if already confirmed.
 	Raises if the hold TTL has passed (``hold_expires_at`` < now).
+	Guests must supply the booking's ``customer_email`` as proof of ownership.
 	"""
 	if not booking or not frappe.db.exists("Booking", booking):
 		frappe.throw(_("Booking not found."), frappe.DoesNotExistError, title=_("Booking"))
@@ -312,6 +326,7 @@ def confirm_guest_booking(
 	row = _fetch_booking_dict(booking, company)
 	if not row:
 		frappe.throw(_("Booking not found."), frappe.DoesNotExistError, title=_("Booking"))
+	_assert_booking_email(row, customer_email)
 	if row["status"] == "Confirmed":
 		return _serialize_booking_dict(row)
 	if row["status"] != "Draft":

@@ -18,6 +18,32 @@ from frappe.rate_limiter import rate_limit
 from frappe.utils import flt
 
 
+def _assert_guest_order_access(
+	wo,
+	idempotency_key: str | None = None,
+	customer_email: str | None = None,
+) -> None:
+	"""Guest callers must prove they own the cart: matching idempotency_key,
+	or matching customer_email when the order has no key."""
+	doc_key = (wo.idempotency_key or "").strip()
+	if doc_key:
+		if (idempotency_key or "").strip() != doc_key:
+			frappe.throw(
+				_("idempotency_key does not match this order."),
+				frappe.PermissionError,
+				title=_("Order"),
+			)
+		return
+	email = (wo.customer_email or "").strip().lower()
+	caller = (customer_email or "").strip().lower()
+	if not email or caller != email:
+		frappe.throw(
+			_("Proof of order ownership required."),
+			frappe.PermissionError,
+			title=_("Order"),
+		)
+
+
 def _serialize_web_order_public(wo) -> dict:
 	lines_out = []
 	for row in wo.lines or []:
@@ -46,8 +72,13 @@ def _serialize_web_order_public(wo) -> dict:
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
 @rate_limit(limit=60, seconds=60, methods=["GET"])
-def get_guest_web_order(web_order: str | None = None, company: str | None = None):
-	"""Return a Web Order if ``company`` matches (draft or submitted)."""
+def get_guest_web_order(
+	web_order: str | None = None,
+	company: str | None = None,
+	idempotency_key: str | None = None,
+	customer_email: str | None = None,
+):
+	"""Return a Web Order if ``company`` matches and the caller proves ownership."""
 	if not web_order or not frappe.db.exists("Web Order", web_order):
 		frappe.throw(_("Web Order not found."), frappe.DoesNotExistError, title=_("Order"))
 	if not company or not frappe.db.exists("Company", company):
@@ -55,6 +86,7 @@ def get_guest_web_order(web_order: str | None = None, company: str | None = None
 	wo = frappe.get_doc("Web Order", web_order)
 	if wo.company != company:
 		frappe.throw(_("Order does not belong to this store."), title=_("Order"))
+	_assert_guest_order_access(wo, idempotency_key=idempotency_key, customer_email=customer_email)
 	return _serialize_web_order_public(wo)
 
 
@@ -64,12 +96,13 @@ def submit_guest_web_order(
 	web_order: str | None = None,
 	company: str | None = None,
 	idempotency_key: str | None = None,
+	customer_email: str | None = None,
 ):
 	"""
 	Submit a **Draft** Web Order (checkout). Idempotent: if already submitted, returns the same payload.
 
-	Optional ``idempotency_key``: when the Web Order has an idempotency key set, the caller must
-	pass the same value (defense in depth).
+	The caller must prove cart ownership: matching ``idempotency_key`` (set at cart
+	creation) or matching ``customer_email`` for orders without a key.
 	"""
 	if not web_order or not frappe.db.exists("Web Order", web_order):
 		frappe.throw(_("Web Order not found."), frappe.DoesNotExistError, title=_("Checkout"))
@@ -80,6 +113,8 @@ def submit_guest_web_order(
 	if wo.company != company:
 		frappe.throw(_("Order does not belong to this store."), title=_("Checkout"))
 
+	_assert_guest_order_access(wo, idempotency_key=idempotency_key, customer_email=customer_email)
+
 	if wo.docstatus == 1:
 		wo.reload()
 		return _serialize_web_order_public(wo)
@@ -89,12 +124,6 @@ def submit_guest_web_order(
 
 	if wo.status != "Draft":
 		frappe.throw(_("Only draft carts can be checked out."), title=_("Checkout"))
-
-	doc_key = (wo.idempotency_key or "").strip()
-	if doc_key:
-		caller_key = (idempotency_key or "").strip()
-		if caller_key != doc_key:
-			frappe.throw(_("idempotency_key does not match this cart."), title=_("Checkout"))
 
 	wo.flags.ignore_permissions = True
 	wo.submit()

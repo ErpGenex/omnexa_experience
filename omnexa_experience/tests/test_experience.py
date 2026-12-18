@@ -398,7 +398,11 @@ class TestOmnexaExperience(FrappeTestCase):
 		self.assertEqual(out["name"], out2["name"])
 		self.assertTrue(out.get("sales_invoice"))
 		self.assertEqual(out["status"], "Invoiced")
-		pub = get_guest_web_order(web_order=cart["name"], company=self.company)
+		pub = get_guest_web_order(
+			web_order=cart["name"],
+			company=self.company,
+			idempotency_key=checkout_key,
+		)
 		self.assertEqual(pub["sales_invoice"], out["sales_invoice"])
 
 	def test_guest_checkout_rejects_bad_idempotency_key(self):
@@ -413,7 +417,7 @@ class TestOmnexaExperience(FrappeTestCase):
 				lines=[{"catalog_item": ci, "qty": 1, "rate": 1
 	}],
 			)
-			with self.assertRaises(frappe.ValidationError):
+			with self.assertRaises(frappe.PermissionError):
 				submit_guest_web_order(
 					web_order=cart["name"],
 					company=self.company,
@@ -472,7 +476,8 @@ class TestOmnexaExperience(FrappeTestCase):
 				start=start.isoformat(),
 				end=add_to_date(end, hours=2).isoformat(),
 			)
-			got = get_guest_booking(booking=b1["name"], company=self.company)
+			got = get_guest_booking(booking=b1["name"], company=self.company,
+								 customer_email="a@example.com")
 			# cancel requires ownership proof (customer_email)
 			with self.assertRaises(Exception):
 				cancel_guest_booking(booking=b1["name"], company=self.company)
@@ -544,12 +549,14 @@ class TestOmnexaExperience(FrappeTestCase):
 			self.assertEqual(h["status"], "Draft")
 			self.assertTrue(h.get("hold_expires_at"))
 			c = confirm_guest_booking(
-				booking=h["name"], company=self.company, payment_intent=intent
+				booking=h["name"], company=self.company, payment_intent=intent,
+				customer_email="hold@example.com",
 			)
 			self.assertEqual(c["status"], "Confirmed")
 			self.assertIsNone(c.get("hold_expires_at"))
 			c2 = confirm_guest_booking(
-				booking=h["name"], company=self.company, payment_intent=intent
+				booking=h["name"], company=self.company, payment_intent=intent,
+				customer_email="hold@example.com",
 			)
 			self.assertEqual(c2["status"], "Confirmed")
 		finally:
@@ -604,7 +611,8 @@ class TestOmnexaExperience(FrappeTestCase):
 		frappe.set_user("Guest")
 		try:
 			with self.assertRaises(frappe.ValidationError):
-				confirm_guest_booking(booking=h["name"], company=self.company)
+				confirm_guest_booking(booking=h["name"], company=self.company,
+								 customer_email="hold@example.com")
 		finally:
 			frappe.set_user("Administrator")
 
