@@ -473,13 +473,25 @@ class TestOmnexaExperience(FrappeTestCase):
 				end=add_to_date(end, hours=2).isoformat(),
 			)
 			got = get_guest_booking(booking=b1["name"], company=self.company)
-			cancelled = cancel_guest_booking(booking=b1["name"], company=self.company)
-			cancelled2 = cancel_guest_booking(booking=b1["name"], company=self.company)
+			# cancel requires ownership proof (customer_email)
+			with self.assertRaises(Exception):
+				cancel_guest_booking(booking=b1["name"], company=self.company)
+			with self.assertRaises(Exception):
+				cancel_guest_booking(booking=b1["name"], company=self.company,
+								 customer_email="wrong@example.com")
+			cancelled = cancel_guest_booking(booking=b1["name"], company=self.company,
+											 customer_email="a@example.com")
+			cancelled2 = cancel_guest_booking(booking=b1["name"], company=self.company,
+											  customer_email="A@Example.com")
 		finally:
 			frappe.set_user("Administrator")
 		self.assertEqual(b1["name"], b1b["name"])
 		self.assertEqual(b1["status"], "Confirmed")
-		self.assertTrue(any(x["name"] == b1["name"] for x in lst["bookings"]))
+		# busy slots expose no names or PII
+		self.assertTrue(lst["bookings"])
+		for slot in lst["bookings"]:
+			self.assertNotIn("name", slot)
+			self.assertNotIn("customer_email", slot)
 		self.assertEqual(got["customer_email"], "a@example.com")
 		self.assertEqual(cancelled["status"], "Cancelled")
 		self.assertEqual(cancelled2["status"], "Cancelled")

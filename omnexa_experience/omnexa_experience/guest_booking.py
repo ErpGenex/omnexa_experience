@@ -119,6 +119,8 @@ def list_confirmed_bookings_for_resource(
 	if s1 >= e1:
 		frappe.throw(_("end must be after start."), title=_("Booking"))
 
+	# Busy slots only — never expose booking names or customer PII to guests.
+	# (Names are capability identifiers for get/cancel; emails are PII.)
 	rows = frappe.get_all(
 		"Booking",
 		filters={
@@ -127,7 +129,7 @@ def list_confirmed_bookings_for_resource(
 			"status": "Confirmed",
 			"start_datetime": ["<", end],
 			"end_datetime": [">", start]},
-		fields=["name", "start_datetime", "end_datetime", "customer_email"],
+		fields=["start_datetime", "end_datetime"],
 		order_by="start_datetime asc",
 		ignore_permissions=True,
 	)
@@ -240,14 +242,24 @@ def get_guest_booking(booking: str | None = None, company: str | None = None):
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=30, seconds=3600, methods=["POST"])
-def cancel_guest_booking(booking: str | None = None, company: str | None = None):
-	"""Set booking status to **Cancelled** (idempotent)."""
+def cancel_guest_booking(booking: str | None = None, company: str | None = None,
+						 customer_email: str | None = None):
+	"""Set booking status to **Cancelled** (idempotent).
+
+	Guests must prove ownership by supplying the booking's customer_email —
+	booking names are hash capability identifiers but are not secret enough
+	for a destructive action on their own.
+	"""
 	if not booking:
 		frappe.throw(_("Booking not found."), frappe.DoesNotExistError, title=_("Booking"))
 	if not company:
 		frappe.throw(_("A valid company is required."), title=_("Booking"))
 	row = _fetch_booking_dict(booking, company)
 	if not row:
+		frappe.throw(_("Booking not found."), frappe.DoesNotExistError, title=_("Booking"))
+	stored_email = (row.get("customer_email") or "").strip().lower()
+	given_email = (customer_email or "").strip().lower()
+	if not stored_email or not given_email or given_email != stored_email:
 		frappe.throw(_("Booking not found."), frappe.DoesNotExistError, title=_("Booking"))
 	if row["status"] == "Cancelled":
 		return _serialize_booking_dict(row)
