@@ -81,6 +81,13 @@ def _norm_font_stack(value: str | None) -> str | None:
 	return v
 
 
+def _missing_site_file(url_path: str) -> bool:
+	"""True when a /files or /private/files URL has no matching File record."""
+	if not (url_path.startswith("/files/") or url_path.startswith("/private/files/")):
+		return False
+	return not frappe.db.exists("File", {"file_url": url_path})
+
+
 def _norm_asset_url(label: str, value: str | None) -> str | None:
 	if not (value or "").strip():
 		return None
@@ -97,6 +104,12 @@ def _norm_asset_url(label: str, value: str | None) -> str | None:
 		)
 	# Allow relative file URLs (e.g. /files/logo.png) for Attach fields; disallow other schemes.
 	if v.startswith("/"):
+		_missing = _missing_site_file(v)
+		if _missing:
+			frappe.throw(
+				_("{0} points to a file that does not exist on this site: {1}. Upload the file first.").format(label, v),
+				title=_("Theme"),
+			)
 		return v
 	if not validate_url(v, valid_schemes=("https", "http")):
 		frappe.throw(_("{0} must be a valid http(s) URL or /files path.").format(label), title=_("Theme"))
